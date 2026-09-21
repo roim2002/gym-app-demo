@@ -8,7 +8,6 @@ import { PasswordReset } from "../pages/PasswordReset";
 import { Campaign } from "../pages/Campaign";
 import { CampaignEddit } from "../pages/CampaignEddit";
 import { Penalty } from "../pages/Penalty";
-import { PenaltyEddit } from "../pages/PenaltyEddit";
 import { Notepad } from "../pages/Notepad";
 import { Shift } from "../pages/Shift";
 import { ShiftUpload } from "../pages/ShiftUpload";
@@ -26,7 +25,6 @@ export const Router = () => {
       <Route path="/campaign" element={<Campaign />} />
       <Route path="/campaign/eddit" element={<CampaignEddit />} />
       <Route path="/penalty" element={<Penalty />} />
-      <Route path="/penalty/eddit" element={<PenaltyEddit />} />
       <Route path="/notepad" element={<Notepad />} />
       <Route path="/shift" element={<Shift />} />
       <Route path="/shift/upload" element={<ShiftUpload />} />
