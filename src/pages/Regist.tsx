@@ -4,6 +4,7 @@ import { PrimaryButton } from "../components/PrimaryButton";
 import { TitleText } from "../components/TitleText";
 import { useState } from "react";
 import supabase from "../utils/supabase";
+import { ErrorMessage } from "../components/ErrorMessage";
 
 export const Regist = () => {
   type RegistForm = {
@@ -60,18 +61,21 @@ export const Regist = () => {
             type="text"
             {...register("name", { required: "名前が未入力です" })}
           />
+          {errors.name && <ErrorMessage>{errors.name.message}</ErrorMessage>}
           <Field.Label>メールアドレスを入力</Field.Label>
           <Input
             type="text"
             {...register("email", { required: "メールアドレスが未入力です" })}
           />
-          {errors.email && <p>{errors.email.message}</p>}
+          {errors.email && <ErrorMessage>{errors.email.message}</ErrorMessage>}
           <Field.Label>パスワードを入力</Field.Label>
           <Input
             type="password"
             {...register("password", { required: "パスワードが未入力です" })}
           />
-          {errors.password && <p>{errors.password.message}</p>}
+          {errors.password && (
+            <ErrorMessage>{errors.password.message}</ErrorMessage>
+          )}
         </Field.Root>
       </Box>
       <PrimaryButton onClick={handleSubmit(onSubmit)}>登録する</PrimaryButton>

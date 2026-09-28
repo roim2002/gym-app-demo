@@ -4,6 +4,7 @@ import supabase from "../utils/supabase";
 import { TitleText } from "../components/TitleText";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ErrorMessage } from "../components/ErrorMessage";
 
 type LoginForm = {
   email: string;
@@ -17,20 +18,19 @@ export const Login = () => {
     formState: { errors },
   } = useForm<LoginForm>({});
   const navigate = useNavigate();
-  const [ errorMessage , setErrorMessage ] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const onSubmit = async ({ email, password }: LoginForm) => {
     setErrorMessage("");
-  
+
     try {
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
-  
+
       if (error) throw new Error("ログインに失敗しました");
       navigate("/");
-
     } catch (error) {
       if (error instanceof Error) {
         setErrorMessage("ログインに失敗しました");
@@ -44,18 +44,22 @@ export const Login = () => {
       <Box>
         <Field.Root>
           <Field.Label>メールアドレスを入力</Field.Label>
-          <Input type="email"
+          <Input
+            type="email"
             {...register("email", { required: "メールアドレスが未入力です" })}
           />
-          {errors.email && <p>{errors.email.message}</p>}
+          {errors.email && <ErrorMessage>{errors.email.message}</ErrorMessage>}
           <Field.Label>パスワードを入力</Field.Label>
-          <Input type="password"
+          <Input
+            type="password"
             {...register("password", { required: "パスワードが未入力です" })}
           />
-          {errors.password && <p>{errors.password.message}</p>}
+          {errors.password && (
+            <ErrorMessage>{errors.password.message}</ErrorMessage>
+          )}
           <Button onClick={handleSubmit(onSubmit)}>ログイン</Button>
-          {errorMessage && <Text>{errorMessage}</Text>}
-          {errors.password && <p>{errors.password.message}</p>}
+
+          {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </Field.Root>
       </Box>
       <Text>パスワードを忘れた方はこちら</Text>
