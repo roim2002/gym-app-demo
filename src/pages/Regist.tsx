@@ -65,12 +65,13 @@ export const Regist = () => {
             type="text"
             {...register("email", { required: "メールアドレスが未入力です" })}
           />
-          {/* {errors && <p>{errors.email.message}</p>} */}
+          {errors.email && <p>{errors.email.message}</p>}
           <Field.Label>パスワードを入力</Field.Label>
           <Input
             type="password"
             {...register("password", { required: "パスワードが未入力です" })}
           />
+          {errors.password && <p>{errors.password.message}</p>}
         </Field.Root>
       </Box>
       <PrimaryButton onClick={handleSubmit(onSubmit)}>登録する</PrimaryButton>
