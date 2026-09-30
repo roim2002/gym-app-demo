@@ -4,7 +4,6 @@ import supabase from "../utils/supabase";
 import { TitleText } from "../components/TitleText";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ErrorMessage } from "../components/ErrorMessage";
 
 type LoginForm = {
   email: string;
@@ -42,25 +41,31 @@ export const Login = () => {
     <Box>
       <TitleText>ログイン</TitleText>
       <Box>
-        <Field.Root>
+        <Field.Root invalid={!!errors.email}>
           <Field.Label>メールアドレスを入力</Field.Label>
           <Input
             type="email"
-            {...register("email", { required: "メールアドレスが未入力です" })}
+            {...register("email", {
+              required: "メールアドレスが未入力です",
+            })}
           />
-          {errors.email && <ErrorMessage>{errors.email.message}</ErrorMessage>}
+          <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
+        </Field.Root>
+
+        <Field.Root invalid={!!errors.password}>
           <Field.Label>パスワードを入力</Field.Label>
           <Input
             type="password"
-            {...register("password", { required: "パスワードが未入力です" })}
+            {...register("password", {
+              required: "パスワードが未入力です",
+            })}
           />
-          {errors.password && (
-            <ErrorMessage>{errors.password.message}</ErrorMessage>
-          )}
-          <Button onClick={handleSubmit(onSubmit)}>ログイン</Button>
-
-          {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+          <Field.ErrorText>{errors.password?.message}</Field.ErrorText>
         </Field.Root>
+
+        <Button onClick={handleSubmit(onSubmit)}>ログイン</Button>
+
+        {errorMessage && <Text color="red.500">{errorMessage}</Text>}
       </Box>
       <Text>パスワードを忘れた方はこちら</Text>
       <Text>新規作成はこちら</Text>
