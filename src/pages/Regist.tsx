@@ -62,6 +62,7 @@ export const Regist = () => {
           />
           <Field.ErrorText>{errors.name?.message}</Field.ErrorText>
         </Field.Root>
+
         <Field.Root invalid={!!errors.email}>
           <Field.Label>メールアドレスを入力</Field.Label>
           <Input
@@ -70,6 +71,7 @@ export const Regist = () => {
           />
           <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
         </Field.Root>
+
         <Field.Root invalid={!!errors.password}>
           <Field.Label>パスワードを入力</Field.Label>
           <Input

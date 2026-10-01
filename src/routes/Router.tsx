@@ -13,6 +13,7 @@ import { Shift } from "../pages/Shift";
 import { ShiftUpload } from "../pages/ShiftUpload";
 import { Announce } from "../pages/Announce";
 import { AnnounceEddit } from "../pages/AnnounceEddit";
+import { NewPassword } from "../pages/NewPassword";
 
 export const Router = () => {
   return (
@@ -22,6 +23,7 @@ export const Router = () => {
       <Route path="/regist" element={<Regist />} />
       <Route path="/usermanagement" element={<UserManagement />} />
       <Route path="/passwordreset" element={<PasswordReset />} />
+      <Route path="/newpassword" element={<NewPassword />} />
       <Route path="/campaign" element={<Campaign />} />
       <Route path="/campaign/eddit" element={<CampaignEddit />} />
       <Route path="/penalty" element={<Penalty />} />
