@@ -8,16 +8,19 @@ import { UserDeleteModal } from "../components/UserDeleteModal";
 export const UserManagement = () => {
   type usersType = {
     name: string;
+    id: string;
   };
 
   const navigate = useNavigate();
   const [users, setUsers] = useState<usersType[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedName, setSelectedName] = useState("");
+  // const [selectedUser, setSelectedUser] = useState([]);
+  // 1人分のユーザーを取得したいため、<usersType or null>としている。
+  const [selectedUser, setSelectedUser] = useState<usersType | null>(null);
 
   // ユーザー一覧を取得するための useEffect フック
   const fetchUsers = async () => {
-    const { data, error } = await supabase.from("profiles").select("name");
+    const { data, error } = await supabase.from("profiles").select("id,name");
 
     if (error) {
       console.log("下記エラーが発生しました:", error);
@@ -49,7 +52,22 @@ export const UserManagement = () => {
     fetchUsers();
   }, []);
 
-  const onDeleteUser = async (name: string) => {};
+  const onDeleteUser = async () => {
+    if (!selectedUser) return;
+
+    const { error } = await supabase
+      .from("profiles")
+      .delete()
+      .eq("id", selectedUser.id);
+
+    if (error) {
+      console.error(error.message);
+      return;
+    }
+    setIsOpen(false);
+    setSelectedUser(null);
+    await fetchUsers();
+  };
 
   return (
     <>
@@ -70,7 +88,7 @@ export const UserManagement = () => {
               </Text>
               <Button
                 onClick={() => {
-                  setSelectedName(users[0].name);
+                  setSelectedUser(users[0]);
                   setIsOpen(true);
                 }}
               >
@@ -90,7 +108,7 @@ export const UserManagement = () => {
               </Text>
               <Button
                 onClick={() => {
-                  setSelectedName(users[1].name);
+                  setSelectedUser(users[1]);
                   setIsOpen(true);
                 }}
               >
@@ -110,7 +128,7 @@ export const UserManagement = () => {
               </Text>
               <Button
                 onClick={() => {
-                  setSelectedName(users[2].name);
+                  setSelectedUser(users[2]);
                   setIsOpen(true);
                 }}
               >
@@ -121,10 +139,18 @@ export const UserManagement = () => {
         </Box>
         <Button onClick={() => navigate("/")}>戻る</Button>
       </Box>
-      <UserDeleteModal
-        name={selectedName}
+      {/* <UserDeleteModal
+        name={selectedUser?.name}
         open={isOpen}
         onClose={() => setIsOpen(false)}
+        onClick={() => onDeleteUser(selectedUser)}
+      /> */}
+      {/* name部分に注目。name ?? ""と書くのは左側がnull、もしくはundefinedなら右側の値を使うという意味 */}
+      <UserDeleteModal
+        name={selectedUser?.name ?? ""}
+        open={isOpen}
+        onClose={() => setIsOpen(false)}
+        onClick={onDeleteUser}
       />
     </>
   );
