@@ -151,16 +151,31 @@ export const Penalty = () => {
             </Select.Positioner>
           </Portal>
         </Select.Root>
-        {penaltyCost && (
+
+        {(penaltyCost && plan === "premium" && (
           <Text>
-            {year}年{month}月までに退会すると違約金が{penaltyCost}円発生します。
+            {year + 1}年{month}月までに退会すると違約金が{penaltyCost}
+            円発生します。
           </Text>
-        )}
-        {penaltyCost && (
+        )) ||
+          (penaltyCost && plan === "standard" && (
+            <Text>
+              {year}年{month + 6}月までに退会すると違約金が{penaltyCost}
+              円発生します。
+            </Text>
+          ))}
+
+        {(penaltyCost && plan === "premium" && (
           <Text>
-            解約申請は{Number(year) + 1}年{month}月から行うと発生しません。
+            解約申請は{Number(year) + 1}年{month}月10日から行うと発生しません。
           </Text>
-        )}
+        )) ||
+          (penaltyCost && plan === "standard" && (
+            <Text>
+              解約申請は{Number(year)}年{month + 6}
+              月10日から行うと発生しません。
+            </Text>
+          ))}
       </Box>
 
       <Button onClick={() => navigate("/")}>戻る</Button>
