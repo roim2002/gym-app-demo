@@ -1,9 +1,82 @@
-import { Box, Button, Field, Input, Text } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  DatePicker,
+  Field,
+  Input,
+  parseDate,
+  Portal,
+  Select,
+  Text,
+  type DateValue,
+} from "@chakra-ui/react";
+import { LuCalendar } from "react-icons/lu";
+import { TitleText } from "../components/TitleText";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 export const Campaign = () => {
+  const navigate = useNavigate();
+  const [inputDate, setInputDate] = useState<DateValue[]>([
+    parseDate("2026-01-26"),
+  ]);
+  const [currentYear, setCurrentYear] = useState(0);
+  const [currentMonth, setCurrentMonth] = useState(0);
+  console.log(inputDate);
+
+  useEffect(() => {
+    setCurrentYear(inputDate[0].year);
+    setCurrentMonth(inputDate[0].month);
+    onSelectDate();
+  }, [inputDate]);
+
+  // 年と月を用いて、supabaseより画像ファイルを持ってくる
+  // supabaseに年、月、URLの構成になっているか確認すること
+  const onSelectDate = () => {};
+
   return (
     <Box>
-      <p>特典閲覧ページ</p>
+      <TitleText>特典表</TitleText>
+      <Box>
+        <DatePicker.Root
+          maxWidth="20rem"
+          value={inputDate}
+          onValueChange={(e) => setInputDate(e.value)}
+        >
+          <DatePicker.Control>
+            <DatePicker.Trigger asChild unstyled>
+              <Button
+                variant="outline"
+                width="full"
+                justifyContent="flex-start"
+              >
+                <DatePicker.ValueText placeholder="年/月を選択" />
+              </Button>
+            </DatePicker.Trigger>
+            <DatePicker.IndicatorGroup>
+              <DatePicker.Trigger>
+                <LuCalendar />
+              </DatePicker.Trigger>
+            </DatePicker.IndicatorGroup>
+          </DatePicker.Control>
+          <Portal>
+            <DatePicker.Positioner>
+              <DatePicker.Content>
+                <DatePicker.View view="month">
+                  <DatePicker.Header />
+                  <DatePicker.MonthTable />
+                </DatePicker.View>
+                <DatePicker.View view="year">
+                  <DatePicker.Header />
+                  <DatePicker.YearTable />
+                </DatePicker.View>
+              </DatePicker.Content>
+            </DatePicker.Positioner>
+          </Portal>
+        </DatePicker.Root>
+      </Box>
+
+      <Button onClick={() => navigate("/")}>戻る</Button>
     </Box>
   );
 };
