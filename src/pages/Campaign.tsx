@@ -17,21 +17,19 @@ import { useEffect, useState } from "react";
 
 export const Campaign = () => {
   const navigate = useNavigate();
-  const [inputDate, setInputDate] = useState<DateValue[]>([
-    parseDate("2026-01-26"),
-  ]);
+  const [inputDate, setInputDate] = useState<DateValue[]>([]);
   const [currentYear, setCurrentYear] = useState(0);
   const [currentMonth, setCurrentMonth] = useState(0);
-  console.log(inputDate);
 
   useEffect(() => {
+    if (inputDate.length === 0) return;
     setCurrentYear(inputDate[0].year);
     setCurrentMonth(inputDate[0].month);
     onSelectDate();
   }, [inputDate]);
 
   // 年と月を用いて、supabaseより画像ファイルを持ってくる
-  // supabaseに年、月、URLの構成になっているか確認すること
+  // supabaseに年、月、URLの構成になっているか確認すること=>OK
   const onSelectDate = () => {};
 
   return (
@@ -41,7 +39,11 @@ export const Campaign = () => {
         <DatePicker.Root
           maxWidth="20rem"
           value={inputDate}
-          onValueChange={(e) => setInputDate(e.value)}
+          onValueChange={(e) => {
+            setInputDate(e.value);
+          }}
+          defaultView="month"
+          minView="month"
         >
           <DatePicker.Control>
             <DatePicker.Trigger asChild unstyled>
@@ -53,11 +55,6 @@ export const Campaign = () => {
                 <DatePicker.ValueText placeholder="年/月を選択" />
               </Button>
             </DatePicker.Trigger>
-            <DatePicker.IndicatorGroup>
-              <DatePicker.Trigger>
-                <LuCalendar />
-              </DatePicker.Trigger>
-            </DatePicker.IndicatorGroup>
           </DatePicker.Control>
           <Portal>
             <DatePicker.Positioner>
@@ -74,6 +71,9 @@ export const Campaign = () => {
             </DatePicker.Positioner>
           </Portal>
         </DatePicker.Root>
+        <Text>
+          選択中の年: {currentYear}、選択中の月: {currentMonth}
+        </Text>
       </Box>
 
       <Button onClick={() => navigate("/")}>戻る</Button>
