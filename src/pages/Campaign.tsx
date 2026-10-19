@@ -2,19 +2,15 @@ import {
   Box,
   Button,
   DatePicker,
-  Field,
-  Input,
-  parseDate,
   Portal,
   Image,
-  Select,
   Text,
   type DateValue,
 } from "@chakra-ui/react";
-import { LuCalendar } from "react-icons/lu";
 import { TitleText } from "../components/TitleText";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { imageDownload } from "../components/ImageDownload";
 
 export const Campaign = () => {
   const navigate = useNavigate();
@@ -27,14 +23,12 @@ export const Campaign = () => {
     if (inputDate.length === 0) return;
     setCurrentYear(inputDate[0].year);
     setCurrentMonth(inputDate[0].month);
-    onSelectDate();
+    imageDownload({
+      year: currentYear,
+      month: currentMonth,
+      setImageUrl: setImageUrl,
+    });
   }, [inputDate]);
-
-  // 年と月を用いて、supabaseより画像ファイルを持ってくる
-  // supabaseに年、月、URLの構成になっているか確認すること=>OK
-  const onSelectDate = () => {};
-
-  // 画像アップロード
 
   return (
     <Box>
@@ -45,6 +39,9 @@ export const Campaign = () => {
           value={inputDate}
           onValueChange={(e) => {
             setInputDate(e.value);
+            if (e.value.length === 0) return;
+            setCurrentYear(e.value[0].year);
+            setCurrentMonth(e.value[0].month);
           }}
           defaultView="month"
           minView="month"
