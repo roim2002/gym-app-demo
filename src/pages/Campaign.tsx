@@ -6,6 +6,7 @@ import {
   Input,
   parseDate,
   Portal,
+  Image,
   Select,
   Text,
   type DateValue,
@@ -20,6 +21,7 @@ export const Campaign = () => {
   const [inputDate, setInputDate] = useState<DateValue[]>([]);
   const [currentYear, setCurrentYear] = useState(0);
   const [currentMonth, setCurrentMonth] = useState(0);
+  const [imageUrl, setImageUrl] = useState("");
 
   useEffect(() => {
     if (inputDate.length === 0) return;
@@ -31,6 +33,8 @@ export const Campaign = () => {
   // 年と月を用いて、supabaseより画像ファイルを持ってくる
   // supabaseに年、月、URLの構成になっているか確認すること=>OK
   const onSelectDate = () => {};
+
+  // 画像アップロード
 
   return (
     <Box>
@@ -74,6 +78,7 @@ export const Campaign = () => {
         <Text>
           選択中の年: {currentYear}、選択中の月: {currentMonth}
         </Text>
+        <Image rounded="md" src={imageUrl} alt="" />
       </Box>
 
       <Button onClick={() => navigate("/")}>戻る</Button>
