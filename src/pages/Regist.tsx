@@ -1,4 +1,4 @@
-import { Box, Field, Heading, Input } from "@chakra-ui/react";
+import { Box, Field, Input } from "@chakra-ui/react";
 import { useForm } from "react-hook-form";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { TitleText } from "../components/TitleText";
@@ -13,7 +13,6 @@ export const Regist = () => {
   };
 
   const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const {
     register,
     handleSubmit,
@@ -23,7 +22,6 @@ export const Regist = () => {
 
   const onSubmit = async ({ name, email, password }: RegistForm) => {
     setMessage("");
-    setIsSubmitting(true);
 
     try {
       const { error } = await supabase.auth.signUp({
@@ -45,8 +43,6 @@ export const Regist = () => {
       reset();
     } catch {
       setMessage("通信に失敗しました。もう一度試してください。");
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
