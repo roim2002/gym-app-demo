@@ -70,16 +70,31 @@ export const UserManagement = () => {
   const onDeleteUser = async () => {
     if (!selectedUser) return;
 
-    const { error } = await supabase
+    // profilesテーブルから削除
+    const { error: deleteError } = await supabase
       .from("profiles")
       .delete()
       .eq("id", selectedUser.id);
 
-    if (error) {
+    if (deleteError) {
       setMessage("削除に失敗しました");
-      console.log(error);
+      console.log(deleteError);
       return;
     }
+    // Authentication Usersからも削除
+    // invokeを使い削除対象のユーザーIDをindex.tsに運ぶ
+    const { error: authenticationUsersError } = await supabase.functions.invoke(
+      "delete-user",
+      {
+        body: { userId: selectedUser.id },
+      },
+    );
+    if (authenticationUsersError) {
+      setMessage("削除に失敗しました");
+      console.log(authenticationUsersError);
+      return;
+    }
+
     setIsOpen(false);
     setSelectedUser(null);
     setMessage("削除に成功しました");

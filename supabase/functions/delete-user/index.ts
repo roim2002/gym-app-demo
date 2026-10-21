@@ -1,46 +1,52 @@
-// Follow this setup guide to integrate the Deno language server with your editor:
-// https://deno.land/manual/getting_started/setup_your_environment
-// This enables autocomplete, go to definition, etc.
-
-// Setup type definitions for built-in Supabase Runtime APIs
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
 
-console.log("Hello from Functions!");
-
-// This endpoint uses 'publishable' | 'secret' access, apiKey is required.
-// Use publishable for Client-facing, key-validated endpoints
-// Use secret for Server-to-server, internal calls
 export default {
-  fetch: withSupabase({ auth: ["publishable", "secret"] }, async (req, ctx) => {
-    // Called by another service with a secret key
-    // ctx.supabaseAdmin bypasses RLS — use for privileged operations
-    /*
-    if (ctx.authMode === "secret") {
-      const { user_id } = await req.json();
-      const { data } = await ctx.supabaseAdmin.auth.admin.getUserById(user_id);
+  fetch: withSupabase({ auth: "user" }, async (req, ctx) => {
+    // ① 削除対象のユーザーID
+    const { userId } = await req.json();
 
-      return Response.json({
-        email: data?.user?.email,
-      });
+    if (
+      //userIdが文字列ではない、またはUUID形式として不正ならエラー
+      typeof userId !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+        userId,
+      )
+    ) {
+      return Response.json({ error: "ユーザーIDが不正です" }, { status: 400 });
     }
-    */
 
-    const { name } = await req.json();
+    // ② JWTで本人確認されたユーザーのID
+    // ctxは、サーバー側の特権をもつSupabaseクライアント。
+    const currentUserId = ctx.userClaims!.id;
+
+    // ③ 操作ユーザーの管理者権限を確認
+    const { data, error } = await ctx.supabaseAdmin
+      .from("profiles")
+      .select("is_admin")
+      .eq("id", currentUserId)
+      .single();
+
+    if (error || data?.is_admin !== true) {
+      return Response.json(
+        { error: "管理者権限がありません" },
+        { status: 403 },
+      );
+    }
+
+    // ④ 管理者なら対象ユーザーを削除
+    const { error: deleteError } =
+      await ctx.supabaseAdmin.auth.admin.deleteUser(userId);
+
+    if (deleteError) {
+      return Response.json(
+        { error: "ユーザーの削除に失敗しました" },
+        { status: 500 },
+      );
+    }
 
     return Response.json({
-      message: `Hello ${name}!`,
+      message: "ユーザーを削除しました",
     });
   }),
 };
-
-/* To invoke locally:
-
-  1. Run `supabase start` (see: https://supabase.com/docs/reference/cli/supabase-start)
-  2. Make an HTTP request:
-
-  curl -i --location --request POST 'http://127.0.0.1:54321/functions/v1/delete-user' \
-    --header 'apiKey: sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH' \
-    --data '{"name":"Functions"}'
-
-*/
