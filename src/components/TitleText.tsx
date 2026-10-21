@@ -6,5 +6,9 @@ type Props = {
 export const TitleText = (props: Props) => {
   const { children } = props;
 
-  return <Text color="#009447">{children}</Text>;
+  return (
+    <Text color="#009447" fontWeight="bold" fontSize="25px" marginBottom="10px">
+      {children}
+    </Text>
+  );
 };

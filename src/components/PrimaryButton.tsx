@@ -13,6 +13,7 @@ export const PrimaryButton = (props: Props) => {
       color="white"
       _hover={{ opacity: 0.5 }}
       onClick={onClick}
+      marginTop="10px"
     >
       {children}
     </Button>

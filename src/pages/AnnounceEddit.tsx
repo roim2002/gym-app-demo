@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TitleText } from "../components/TitleText";
 import supabase from "../utils/supabase";
+import { PrimaryButton } from "../components/PrimaryButton";
 
 export const AnnounceEddit = () => {
   const navigate = useNavigate();
@@ -45,20 +46,22 @@ export const AnnounceEddit = () => {
     setIsSuccess(true);
   };
   return (
-    <Box>
+    <Box width="500px" textAlign="center" margin="0 auto">
       <TitleText>周知事項編集</TitleText>
       <Box>
         <Textarea
           placeholder="メモを入力"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          height="500px"
+          borderColor="gray.500"
         />
       </Box>
       {isSuccess && (
         <Text style={{ color: "green.500" }}>正常に登録されました</Text>
       )}
-      <Button onClick={() => onSubmit()}>登録</Button>
-      <Button onClick={() => navigate("/")}>戻る</Button>
+      <PrimaryButton onClick={() => onSubmit()}>登録</PrimaryButton>
+      <PrimaryButton onClick={() => navigate("/")}>戻る</PrimaryButton>
     </Box>
   );
 };

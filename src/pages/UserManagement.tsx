@@ -17,6 +17,8 @@ export const UserManagement = () => {
   // const [selectedUser, setSelectedUser] = useState([]);
   // 1人分のユーザーを取得したいため、<usersType or null>としている。
   const [selectedUser, setSelectedUser] = useState<usersType | null>(null);
+  // 削除実行後のメッセージ
+  const [message, setMessage] = useState("");
 
   // ユーザー一覧を取得するための useEffect フック
   const fetchUsers = async () => {
@@ -33,25 +35,38 @@ export const UserManagement = () => {
 
   // 認証状態の確認とリダイレクト
   useEffect(() => {
-    const checkSession = async () => {
+    const checkAdmin = async () => {
       const {
-        data: { session },
-        error,
-      } = await supabase.auth.getSession();
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
 
-      if (error) {
-        console.error(error.message);
+      console.log(user);
+
+      // 一般ユーザーを弾く
+      if (userError || !user) {
+        navigate("/", { replace: true });
         return;
       }
 
-      console.log("ログイン状態:", session !== null);
-      console.log("ユーザーID:", session?.user.id);
+      // ログインユーザーが管理者かをチェックするため
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("is_admin")
+        .eq("id", user.id)
+        .single();
+
+      // 非管理者を弾く
+      if (error || !data?.is_admin) {
+        navigate("/", { replace: true });
+        return;
+      }
+      await fetchUsers();
     };
+    checkAdmin();
+  }, [navigate]);
 
-    checkSession();
-    fetchUsers();
-  }, []);
-
+  // 削除処理
   const onDeleteUser = async () => {
     if (!selectedUser) return;
 
@@ -61,11 +76,13 @@ export const UserManagement = () => {
       .eq("id", selectedUser.id);
 
     if (error) {
-      console.error(error.message);
+      setMessage("削除に失敗しました");
+      console.log(error);
       return;
     }
     setIsOpen(false);
     setSelectedUser(null);
+    setMessage("削除に成功しました");
     await fetchUsers();
   };
 
@@ -75,67 +92,30 @@ export const UserManagement = () => {
         <TitleText>ユーザー管理</TitleText>
         <Box>
           <ul>
-            <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <Text
-                w="200px"
-                h="40px"
-                borderWidth="1px"
-                borderColor="gray.400"
-                textAlign="center"
-                lineHeight="40px"
-              >
-                {users.length > 0 ? users[0].name : "ユーザー名"}
-              </Text>
-              <Button
-                onClick={() => {
-                  setSelectedUser(users[0]);
-                  setIsOpen(true);
-                }}
-              >
-                X
-              </Button>
-            </li>
-            <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <Text
-                w="200px"
-                h="40px"
-                borderWidth="1px"
-                borderColor="gray.400"
-                textAlign="center"
-                lineHeight="40px"
-              >
-                {users.length > 1 ? users[1].name : "ユーザー名"}
-              </Text>
-              <Button
-                onClick={() => {
-                  setSelectedUser(users[1]);
-                  setIsOpen(true);
-                }}
-              >
-                X
-              </Button>
-            </li>
-            <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <Text
-                w="200px"
-                h="40px"
-                borderWidth="1px"
-                borderColor="gray.400"
-                textAlign="center"
-                lineHeight="40px"
-              >
-                {users.length > 2 ? users[2].name : "ユーザー名"}
-              </Text>
-              <Button
-                onClick={() => {
-                  setSelectedUser(users[2]);
-                  setIsOpen(true);
-                }}
-              >
-                X
-              </Button>
-            </li>
+            {users.map((user) => (
+              <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <Text
+                  w="200px"
+                  h="40px"
+                  borderWidth="1px"
+                  borderColor="gray.400"
+                  textAlign="center"
+                  lineHeight="40px"
+                >
+                  {user.name}
+                </Text>
+                <Button
+                  onClick={() => {
+                    setSelectedUser(user);
+                    setIsOpen(true);
+                  }}
+                >
+                  X
+                </Button>
+              </li>
+            ))}
           </ul>
+          <Text>{message}</Text>
         </Box>
         <Button onClick={() => navigate("/")}>戻る</Button>
       </Box>
