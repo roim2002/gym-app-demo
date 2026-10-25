@@ -6,6 +6,7 @@ export default {
     // ① 削除対象のユーザーID
     const { userId } = await req.json();
 
+    // ユーザーID正規チェック
     if (
       //userIdが文字列ではない、またはUUID形式として不正ならエラー
       typeof userId !== "string" ||
@@ -16,25 +17,26 @@ export default {
       return Response.json({ error: "ユーザーIDが不正です" }, { status: 400 });
     }
 
-    // ② JWTで本人確認されたユーザーのID
-    // ctxは、サーバー側の特権をもつSupabaseクライアント。
+    // ② JWTによって認証されたユーザーのIDを取得するコード
+    // userClaimsには取得されたユーザー情報が格納されている
     const currentUserId = ctx.userClaims!.id;
 
     // ③ 操作ユーザーの管理者権限を確認
-    const { data, error } = await ctx.supabaseAdmin
+    // currentUserIdのis_adminを取得
+    const { data: authData, error: authError } = await ctx.supabaseAdmin
       .from("profiles")
       .select("is_admin")
       .eq("id", currentUserId)
       .single();
 
-    if (error || data?.is_admin !== true) {
+    if (authError || authData?.is_admin !== true) {
       return Response.json(
         { error: "管理者権限がありません" },
         { status: 403 },
       );
     }
 
-    // ④ 管理者なら対象ユーザーを削除
+    // ④ 管理者なら対象ユーザーを削除を実行
     const { error: deleteError } =
       await ctx.supabaseAdmin.auth.admin.deleteUser(userId);
 
