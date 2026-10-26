@@ -1,11 +1,12 @@
-import { Button } from "@chakra-ui/react";
+import { Button, type ButtonProps } from "@chakra-ui/react";
 
 type Props = {
   children: React.ReactNode;
   onClick: () => void;
+  width?: ButtonProps["width"];
 };
 export const PrimaryButton = (props: Props) => {
-  const { children, onClick } = props;
+  const { children, onClick, width = 200 } = props;
 
   return (
     <Button
@@ -13,12 +14,11 @@ export const PrimaryButton = (props: Props) => {
       color="white"
       _hover={{ opacity: 0.5 }}
       onClick={onClick}
-      marginTop="10px"
+      width={width}
     >
       {children}
     </Button>
   );
 };
 
-// disabledとloadingに?をつける理由=>オプション、つまり必須でないことを表している。
-// disabledはボタンを無効化するためのプロパティで、loadingはボタンが読み込み中であることを示すプロパティ。
+// width?(オプション)をつけることで、横幅を指定できるようにした

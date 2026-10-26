@@ -1,22 +1,14 @@
+// return値はnumberもしくはnull
+export const calcPenaltyCost = (
+  year: string,
+  month: string,
+  plan: string,
+): number | null => {
+  // いずれか空ならnullを返す。
+  if (!year || !month || !plan) return null;
 
-export const calcPenaltyCost = (year: string, month: string, plan: string) => {
-    
-    // 空欄時計算なし
-    if (!year || !month || !plan) {
-        return 0;
-    }
-  
-    let penaltyCost = 0;
+  if (plan === "premium") return 11000;
+  if (plan === "standard") return 5500;
 
-    if (plan === "premium") {
-      penaltyCost = 11000; 
-    }
-  if (plan === "standard") {
-    penaltyCost = 5500;
-  }
-    
-  return penaltyCost;
+  return null;
 };
-
-// setPenaltyCostにてnullの可能性があると指摘。
-// return nullを全て「0」に変更した。
