@@ -3,6 +3,10 @@ import { TitleText } from "../components/TitleText";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import supabase from "../utils/supabase";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
+import { PrimaryButton } from "../components/PrimaryButton";
+import { useNavigate } from "react-router-dom";
 
 export const PasswordReset = () => {
   type ResetForm = {
@@ -10,6 +14,7 @@ export const PasswordReset = () => {
   };
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const navigate = useNavigate();
 
   const {
     register,
@@ -39,23 +44,33 @@ export const PasswordReset = () => {
   };
 
   return (
-    <Box>
-      <TitleText>パスワードリセット</TitleText>
-      <Box>
-        <Text>
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
+        <TitleText>パスワードリセット</TitleText>
+      </Header>
+      <BodyBox>
+        <Text color="#000000" fontSize="20px" width="90%">
           パスワードをリセットします。メールアドレスを入力し、送信されたメールよりパスワードのリセットを行ってください。
         </Text>
-        <Field.Root invalid={!!errors.email}>
-          <Field.Label>メールアドレスを入力</Field.Label>
+        <Field.Root invalid={!!errors.email} width="90%">
+          <Field.Label color="#757575">メールアドレスを入力</Field.Label>
           <Input
+            color="#000000"
             type="email"
             {...register("email", { required: "メールアドレスが未入力です" })}
           />
           <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
-          {message && <Text>{message}</Text>}
+          {message && <Text color="#000000">{message}</Text>}
           {errorMessage && <Text color="red.500">{errorMessage}</Text>}
-          <Button onClick={handleSubmit(onSubmit)}>送信</Button>
         </Field.Root>
+      </BodyBox>
+      <Box display="flex" marginTop="20px" justifyContent="center" gap="20px">
+        <Button width="100px" onClick={() => navigate(-1)}>
+          戻る
+        </Button>
+        <PrimaryButton width="100px" onClick={handleSubmit(onSubmit)}>
+          送信
+        </PrimaryButton>
       </Box>
     </Box>
   );

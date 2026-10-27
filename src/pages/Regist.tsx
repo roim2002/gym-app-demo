@@ -1,9 +1,12 @@
-import { Box, Field, Input } from "@chakra-ui/react";
+import { Box, Button, Field, Input, Text } from "@chakra-ui/react";
 import { useForm } from "react-hook-form";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { TitleText } from "../components/TitleText";
 import { useState } from "react";
 import supabase from "../utils/supabase";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
+import { useNavigate } from "react-router-dom";
 
 export const Regist = () => {
   type RegistForm = {
@@ -13,6 +16,7 @@ export const Regist = () => {
   };
 
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -47,38 +51,50 @@ export const Regist = () => {
   };
 
   return (
-    <Box>
-      <TitleText>新規登録画面</TitleText>
-      <Box>
-        <Field.Root invalid={!!errors.name}>
-          <Field.Label>名前を入力</Field.Label>
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
+        <TitleText>新規登録画面</TitleText>
+      </Header>
+      <BodyBox>
+        <Field.Root invalid={!!errors.name} width="90%">
+          <Field.Label color="#757575">名前を入力</Field.Label>
           <Input
+            color="#000000"
             type="text"
             {...register("name", { required: "名前が未入力です" })}
           />
           <Field.ErrorText>{errors.name?.message}</Field.ErrorText>
         </Field.Root>
 
-        <Field.Root invalid={!!errors.email}>
-          <Field.Label>メールアドレスを入力</Field.Label>
+        <Field.Root invalid={!!errors.email} width="90%">
+          <Field.Label color="#757575">メールアドレスを入力</Field.Label>
           <Input
+            color="#000000"
             type="text"
             {...register("email", { required: "メールアドレスが未入力です" })}
           />
           <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
         </Field.Root>
 
-        <Field.Root invalid={!!errors.password}>
-          <Field.Label>パスワードを入力</Field.Label>
+        <Field.Root invalid={!!errors.password} width="90%">
+          <Field.Label color="#757575">パスワードを入力</Field.Label>
           <Input
+            color="#000000"
             type="password"
             {...register("password", { required: "パスワードが未入力です" })}
           />
           <Field.ErrorText>{errors.password?.message}</Field.ErrorText>
         </Field.Root>
+        {message && <Text color="#000000">{message}</Text>}
+      </BodyBox>
+      <Box display="flex" marginTop="20px" justifyContent="center" gap="20px">
+        <Button width="100px" onClick={() => navigate(-1)}>
+          戻る
+        </Button>
+        <PrimaryButton width="100px" onClick={handleSubmit(onSubmit)}>
+          送信
+        </PrimaryButton>
       </Box>
-      <PrimaryButton onClick={handleSubmit(onSubmit)}>登録する</PrimaryButton>
-      {message && <p role="status">{message}</p>}
     </Box>
   );
 };

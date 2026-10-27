@@ -5,6 +5,7 @@ import {
   Field,
   FileUpload,
   Portal,
+  Text,
   type DateValue,
 } from "@chakra-ui/react";
 import { TitleText } from "../components/TitleText";
@@ -12,6 +13,9 @@ import { imageUpload } from "../components/ImageUpload";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { HiUpload } from "react-icons/hi";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
+import { PrimaryButton } from "../components/PrimaryButton";
 
 export const CampaignEddit = () => {
   const navigate = useNavigate();
@@ -19,17 +23,19 @@ export const CampaignEddit = () => {
   const [year, setYear] = useState(0);
   const [month, setMonth] = useState(0);
   const [inputDate, setInputDate] = useState<DateValue[]>([]);
+  const [message, setMessage] = useState("");
 
   const [image, setImage] = useState<File | null>(null);
 
   return (
-    <Box>
-      <TitleText>特典登録</TitleText>
-      <Box>
-        <Field.Root>
-          <Field.Label>月を選択してください</Field.Label>
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
+        <TitleText>特典登録</TitleText>
+      </Header>
+      <BodyBox>
+        <Field.Root width="90%">
+          <Field.Label color="#000000">月を選択してください</Field.Label>
           <DatePicker.Root
-            maxWidth="20rem"
             value={inputDate}
             onValueChange={(e) => {
               setInputDate(e.value);
@@ -77,10 +83,22 @@ export const CampaignEddit = () => {
             <FileUpload.List />
           </FileUpload.Root>
         </Field.Root>
-        <Button onClick={() => navigate("/")}>戻る</Button>
-        <Button onClick={() => imageUpload({ year, month, image })}>
-          登録
+      </BodyBox>
+      {message && (
+        <Text color="green.500" mt="10px">
+          {message}
+        </Text>
+      )}
+      <Box display="flex" marginTop="20px" justifyContent="center" gap="20px">
+        <Button width="100px" onClick={() => navigate(-1)}>
+          戻る
         </Button>
+        <PrimaryButton
+          width="100px"
+          onClick={() => imageUpload({ year, month, image, setMessage })}
+        >
+          送信
+        </PrimaryButton>
       </Box>
     </Box>
   );

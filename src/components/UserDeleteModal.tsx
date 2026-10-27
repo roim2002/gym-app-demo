@@ -31,20 +31,15 @@ export const UserDeleteModal = memo((props: Props) => {
         <DialogBackdrop />
         <DialogPositioner>
           <DialogContent pb={6}>
-            <DialogHeader>本当に削除しますか？</DialogHeader>
+            <DialogHeader color="red">本当に削除しますか？</DialogHeader>
             <DialogCloseTrigger asChild>
-              <Button
-                p={0}
-                backgroundColor="transparent"
-                color="white"
-                _hover={{ cursor: "pointer" }}
-              >
+              <Button p={0} backgroundColor="transparent" color="black">
                 X
               </Button>
             </DialogCloseTrigger>
             <DialogBody mx={4}>
               <Stack gap={4}>
-                <Text>{name}を削除します。よろしいですか？</Text>
+                <Text color="black">{name}を削除します。よろしいですか？</Text>
                 <Text color="red.500">削除したユーザーは復元できません。</Text>
                 <Button onClick={onClick}>OK</Button>
                 <Button onClick={onClose}>キャンセル</Button>

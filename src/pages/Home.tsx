@@ -4,10 +4,14 @@ import { useEffect, useState } from "react";
 import supabase from "../utils/supabase";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { useNavigate } from "react-router-dom";
+import { Logout } from "../components/Logout";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
 
 export const Home = () => {
   const navigate = useNavigate();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+
   // 管理者orユーザーかの取得
   useEffect(() => {
     const fetchUserInfo = async () => {
@@ -28,11 +32,6 @@ export const Home = () => {
         .eq("id", user.id)
         .single();
       if (userIsAdminError) {
-        console.error("管理者情報の取得失敗", userIsAdminError);
-        return;
-      }
-      if (!userIsAdmin) {
-        setIsAdmin(false);
         return;
       }
       setIsAdmin(userIsAdmin.is_admin);
@@ -41,22 +40,13 @@ export const Home = () => {
     fetchUserInfo();
   }, []);
   return (
-    <Box width="100%" maxW="1000px" mx="auto" px="16px" textAlign="center">
-      <Box minH="10vh" pt="30px" boxSizing="border-box">
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
         <TitleText>機能一覧</TitleText>
-      </Box>
+      </Header>
       {/* ここから先、管理者と一般ユーザーでボタンの配置を変える */}
       {isAdmin === true && (
-        <Box
-          className="admin"
-          bgColor="white"
-          display="flex"
-          flexDirection="column"
-          alignItems="center"
-          gap="30px"
-          paddingTop="30px"
-          paddingBottom="30px"
-        >
+        <BodyBox>
           <PrimaryButton onClick={() => navigate("/penalty")} width="80%">
             解約月計算
           </PrimaryButton>
@@ -72,7 +62,7 @@ export const Home = () => {
           <PrimaryButton onClick={() => navigate("/shift")} width="80%">
             シフト
           </PrimaryButton>
-          <PrimaryButton onClick={() => navigate("/shift/upload")} width="80%">
+          <PrimaryButton onClick={() => navigate("/shift/eddit")} width="80%">
             シフト更新
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/notepad")} width="80%">
@@ -93,10 +83,10 @@ export const Home = () => {
           >
             ユーザー管理
           </PrimaryButton>
-        </Box>
+        </BodyBox>
       )}
       {isAdmin === false && (
-        <Box className="general">
+        <BodyBox>
           <PrimaryButton onClick={() => navigate("/penalty")}>
             解約月計算
           </PrimaryButton>
@@ -112,12 +102,10 @@ export const Home = () => {
           <PrimaryButton onClick={() => navigate("/announce")}>
             周知事項
           </PrimaryButton>
-        </Box>
+        </BodyBox>
       )}
-      <Box mt="20px">
-        <PrimaryButton onClick={() => navigate("/logout")}>
-          ログアウト
-        </PrimaryButton>
+      <Box mt="20px" pb="20px">
+        <PrimaryButton onClick={Logout}>ログアウト</PrimaryButton>
       </Box>
     </Box>
   );

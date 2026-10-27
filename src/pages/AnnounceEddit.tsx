@@ -4,11 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { TitleText } from "../components/TitleText";
 import supabase from "../utils/supabase";
 import { PrimaryButton } from "../components/PrimaryButton";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
 
 export const AnnounceEddit = () => {
   const navigate = useNavigate();
   const [input, setInput] = useState<string>("");
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [message, setMessage] = useState("");
 
   // 現在保存中のデータを取得
   useEffect(() => {
@@ -40,28 +42,41 @@ export const AnnounceEddit = () => {
       .eq("id", 1);
 
     if (error) {
-      console.error("データの取得に失敗しました", error);
+      setMessage("更新に失敗しました");
       return;
     }
-    setIsSuccess(true);
+    setMessage("正常に登録されました");
   };
   return (
-    <Box width="500px" textAlign="center" margin="0 auto">
-      <TitleText>周知事項編集</TitleText>
-      <Box>
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
+        <TitleText>周知事項編集</TitleText>
+      </Header>
+      <BodyBox>
         <Textarea
+          width="90%"
+          color="#000000"
           placeholder="メモを入力"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          height="500px"
+          height="50vh"
           borderColor="gray.500"
+          backgroundColor="white"
         />
-      </Box>
-      {isSuccess && (
-        <Text style={{ color: "green.500" }}>正常に登録されました</Text>
+      </BodyBox>
+      {message && (
+        <Text color="green.500" mt="10px">
+          {message}
+        </Text>
       )}
-      <PrimaryButton onClick={() => onSubmit()}>登録</PrimaryButton>
-      <PrimaryButton onClick={() => navigate("/")}>戻る</PrimaryButton>
+      <Box display="flex" marginTop="20px" justifyContent="center" gap="20px">
+        <Button width="100px" onClick={() => navigate(-1)}>
+          戻る
+        </Button>
+        <PrimaryButton width="100px" onClick={onSubmit}>
+          送信
+        </PrimaryButton>
+      </Box>
     </Box>
   );
 };

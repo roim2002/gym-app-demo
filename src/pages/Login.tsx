@@ -1,9 +1,12 @@
-import { Box, Button, Field, Input, Text } from "@chakra-ui/react";
+import { Box, Field, Input, Link, Text } from "@chakra-ui/react";
 import { useForm } from "react-hook-form";
 import supabase from "../utils/supabase";
 import { TitleText } from "../components/TitleText";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { PrimaryButton } from "../components/PrimaryButton";
+import { BodyBox } from "../components/BodyBox";
+import { Header } from "../components/Header";
 
 type LoginForm = {
   email: string;
@@ -38,12 +41,15 @@ export const Login = () => {
   };
 
   return (
-    <Box>
-      <TitleText>ログイン</TitleText>
-      <Box>
-        <Field.Root invalid={!!errors.email}>
-          <Field.Label>メールアドレスを入力</Field.Label>
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
+        <TitleText>ログイン</TitleText>
+      </Header>
+      <BodyBox>
+        <Field.Root invalid={!!errors.email} width="90%">
+          <Field.Label color="#757575">メールアドレスを入力</Field.Label>
           <Input
+            color="#000000"
             type="email"
             {...register("email", {
               required: "メールアドレスが未入力です",
@@ -52,9 +58,10 @@ export const Login = () => {
           <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
         </Field.Root>
 
-        <Field.Root invalid={!!errors.password}>
-          <Field.Label>パスワードを入力</Field.Label>
+        <Field.Root invalid={!!errors.password} width="90%">
+          <Field.Label color="#757575">パスワードを入力</Field.Label>
           <Input
+            color="#000000"
             type="password"
             {...register("password", {
               required: "パスワードが未入力です",
@@ -63,12 +70,19 @@ export const Login = () => {
           <Field.ErrorText>{errors.password?.message}</Field.ErrorText>
         </Field.Root>
 
-        <Button onClick={handleSubmit(onSubmit)}>ログイン</Button>
+        <PrimaryButton onClick={handleSubmit(onSubmit)}>ログイン</PrimaryButton>
 
         {errorMessage && <Text color="red.500">{errorMessage}</Text>}
+      </BodyBox>
+
+      <Box display="flex" gap="10px" flexDirection="column" alignItems="center">
+        <Link href="/passwordReset" color="#0788B6" marginTop="10px">
+          パスワードを忘れた方はこちら
+        </Link>
+        <Link href="/regist" color="#009447">
+          新規作成はこちら
+        </Link>
       </Box>
-      <Text>パスワードを忘れた方はこちら</Text>
-      <Text>新規作成はこちら</Text>
     </Box>
   );
 };

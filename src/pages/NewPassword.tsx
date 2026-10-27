@@ -4,6 +4,9 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import supabase from "../utils/supabase";
 import { useNavigate } from "react-router-dom";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
+import { PrimaryButton } from "../components/PrimaryButton";
 
 export const NewPassword = () => {
   type ResetForm = {
@@ -51,14 +54,19 @@ export const NewPassword = () => {
     }
   };
   return (
-    <Box>
-      <TitleText>再発行パスワード</TitleText>
-      <Box>
-        <Text>新しいパスワードを設定してください。</Text>
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
+        <TitleText>再発行パスワード</TitleText>
+      </Header>
+      <BodyBox>
+        <Text color="#000000" width="100%" whiteSpace="nowrap">
+          新しいパスワードを設定してください。
+        </Text>
 
-        <Field.Root invalid={!!errors.password}>
-          <Field.Label>新しいパスワードを入力</Field.Label>
+        <Field.Root invalid={!!errors.password} width="90%">
+          <Field.Label color="#757575">新しいパスワードを入力</Field.Label>
           <Input
+            color="#000000"
             type="password"
             {...register("password", {
               required: "パスワードが未入力です",
@@ -71,9 +79,10 @@ export const NewPassword = () => {
           <Field.ErrorText>{errors.password?.message}</Field.ErrorText>
         </Field.Root>
 
-        <Field.Root invalid={!!errors.confirmPassword}>
-          <Field.Label>新しいパスワードを再入力</Field.Label>
+        <Field.Root invalid={!!errors.confirmPassword} width="90%">
+          <Field.Label color="#757575">新しいパスワードを再入力</Field.Label>
           <Input
+            color="#000000"
             type="password"
             {...register("confirmPassword", {
               required: "確認用パスワードが未入力です",
@@ -82,11 +91,22 @@ export const NewPassword = () => {
           <Field.ErrorText>{errors.confirmPassword?.message}</Field.ErrorText>
         </Field.Root>
 
-        {message && <Text>{message}</Text>}
-        {errorMessage && <Text color="red.500">{errorMessage}</Text>}
-        <Button onClick={handleSubmit(onSubmit)}>送信</Button>
-        <Button onClick={() => navigate("/login")}>ログイン画面へ</Button>
-      </Box>
+        {message && <Text color="#000000">{message}</Text>}
+        {errorMessage && (
+          <Text color="red.500" width="100%" whiteSpace="nowrap">
+            {errorMessage}
+          </Text>
+        )}
+
+        <Box display="flex" marginTop="20px" justifyContent="center" gap="20px">
+          <Button width="125px" onClick={() => navigate("/login")}>
+            ログイン画面へ
+          </Button>
+          <PrimaryButton width="125px" onClick={handleSubmit(onSubmit)}>
+            送信
+          </PrimaryButton>
+        </Box>
+      </BodyBox>
     </Box>
   );
 };

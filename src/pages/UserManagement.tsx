@@ -4,6 +4,9 @@ import { useNavigate } from "react-router-dom";
 import supabase from "../utils/supabase";
 import { useEffect, useState } from "react";
 import { UserDeleteModal } from "../components/UserDeleteModal";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
+import { PrimaryButton } from "../components/PrimaryButton";
 
 export const UserManagement = () => {
   type usersType = {
@@ -103,17 +106,19 @@ export const UserManagement = () => {
 
   return (
     <>
-      <Box>
-        <TitleText>ユーザー管理</TitleText>
-        <Box>
+      <Box width="100%" mx="auto" textAlign="center">
+        <Header>
+          <TitleText>ユーザー管理</TitleText>
+        </Header>
+        <BodyBox>
           <ul>
             {users.map((user) => (
               <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Text
-                  w="200px"
-                  h="40px"
+                  color="#000000"
+                  width="200px"
                   borderWidth="1px"
-                  borderColor="gray.400"
+                  borderColor="#757575"
                   textAlign="center"
                   lineHeight="40px"
                 >
@@ -131,8 +136,10 @@ export const UserManagement = () => {
             ))}
           </ul>
           <Text>{message}</Text>
+        </BodyBox>
+        <Box marginTop="20px">
+          <PrimaryButton onClick={() => navigate(-1)}>戻る</PrimaryButton>
         </Box>
-        <Button onClick={() => navigate("/")}>戻る</Button>
       </Box>
       {/* <UserDeleteModal
         name={selectedUser?.name}

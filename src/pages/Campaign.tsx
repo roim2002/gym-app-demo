@@ -11,6 +11,9 @@ import { TitleText } from "../components/TitleText";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { imageDownload } from "../components/ImageDownload";
+import { Header } from "../components/Header";
+import { BodyBox } from "../components/BodyBox";
+import { PrimaryButton } from "../components/PrimaryButton";
 
 export const Campaign = () => {
   const navigate = useNavigate();
@@ -31,11 +34,13 @@ export const Campaign = () => {
   }, [inputDate]);
 
   return (
-    <Box>
-      <TitleText>特典表</TitleText>
-      <Box>
+    <Box width="100%" mx="auto" textAlign="center">
+      <Header>
+        <TitleText>特典表</TitleText>
+      </Header>
+      <BodyBox>
         <DatePicker.Root
-          maxWidth="20rem"
+          width="90%"
           value={inputDate}
           onValueChange={(e) => {
             setInputDate(e.value);
@@ -72,13 +77,15 @@ export const Campaign = () => {
             </DatePicker.Positioner>
           </Portal>
         </DatePicker.Root>
-        <Text>
+        <Text color="#000000">
           選択中の年: {currentYear}、選択中の月: {currentMonth}
         </Text>
-        <Image rounded="md" src={imageUrl} alt="" />
-      </Box>
+        <Image rounded="md" width="90%" src={imageUrl} alt="" />
+      </BodyBox>
 
-      <Button onClick={() => navigate("/")}>戻る</Button>
+      <Box marginTop="20px">
+        <PrimaryButton onClick={() => navigate(-1)}>戻る</PrimaryButton>
+      </Box>
     </Box>
   );
 };

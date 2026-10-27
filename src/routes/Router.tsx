@@ -10,7 +10,7 @@ import { CampaignEddit } from "../pages/CampaignEddit";
 import { Penalty } from "../pages/Penalty";
 import { Notepad } from "../pages/Notepad";
 import { Shift } from "../pages/Shift";
-import { ShiftUpload } from "../pages/ShiftUpload";
+import { ShiftEddit } from "../pages/ShiftEddit";
 import { Announce } from "../pages/Announce";
 import { AnnounceEddit } from "../pages/AnnounceEddit";
 import { NewPassword } from "../pages/NewPassword";
@@ -29,7 +29,7 @@ export const Router = () => {
       <Route path="/penalty" element={<Penalty />} />
       <Route path="/notepad" element={<Notepad />} />
       <Route path="/shift" element={<Shift />} />
-      <Route path="/shift/upload" element={<ShiftUpload />} />
+      <Route path="/shift/eddit" element={<ShiftEddit />} />
       <Route path="/announce" element={<Announce />} />
       <Route path="/announce/eddit" element={<AnnounceEddit />} />
       <Route path="*" element={<NotFound />} />

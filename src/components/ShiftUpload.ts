@@ -4,15 +4,15 @@ export const shiftUpload = async (props: {
   year: number;
   month: number;
   image: File | null;
+  setMessage: (message: string) => void;
 }) => {
-  const { year, month, image } = props;
+  const { year, month, image, setMessage } = props;
 
   // ユーザーIDを取得する
   const {
     data: { user },
     error: userError,
   } = await supabase.auth.getUser();
-  console.log("ユーザー情報", user); // ユーザー情報をログに出力
 
   if (userError) {
     console.error("ユーザーID取得エラー", userError.message);
@@ -24,6 +24,7 @@ export const shiftUpload = async (props: {
   // 画像処理
   try {
     if (!year || !month || !image) {
+      setMessage("月、もしくは画像が選択されていません");
       return;
     }
 
@@ -34,14 +35,24 @@ export const shiftUpload = async (props: {
       .from("shift-images")
       .upload(filePath, image);
     if (uploadError) throw uploadError;
+
     // 画像パスと合わせてDBに登録
-    const { error: dbError } = await supabase.from("shift").insert({
-      year: year,
-      month: month,
-      image_url: filePath,
-    });
-    if (dbError) throw dbError;
+    // upsertにより重複あれば更新。なければ新規追加。
+    const { error: dbError } = await supabase.from("shift").upsert(
+      {
+        year,
+        month,
+        image_url: filePath,
+      },
+      { onConflict: "year,month" },
+    );
+
+    if (dbError) {
+      setMessage("画像のアップロードに失敗しました");
+      return;
+    }
   } catch (error) {
-    console.error("シフト表アップロードエラー", error);
+    setMessage("画像のアップロードに失敗しました");
   }
+  setMessage("画像のアップロードに成功しました");
 };

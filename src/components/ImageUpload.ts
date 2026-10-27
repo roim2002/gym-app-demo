@@ -4,15 +4,16 @@ export const imageUpload = async (props: {
   year: number;
   month: number;
   image: File | null;
+  setMessage: (message: string) => void;
 }) => {
-  const { year, month, image } = props;
+  const { year, month, image, setMessage } = props;
+  setMessage("");
 
   // ユーザーIDを取得する
   const {
     data: { user },
     error: userError,
   } = await supabase.auth.getUser();
-  // なぜ{user}
 
   if (userError) {
     console.error("ユーザーID取得エラー", userError.message);
@@ -24,6 +25,7 @@ export const imageUpload = async (props: {
   // 画像処理
   try {
     if (!year || !month || !image) {
+      setMessage("月、もしくは画像が選択されていません");
       return;
     }
 
@@ -35,13 +37,22 @@ export const imageUpload = async (props: {
       .upload(filePath, image);
     if (uploadError) throw uploadError;
     // 画像パスと合わせてDBに登録
-    const { error: dbError } = await supabase.from("campaign").insert({
-      year: year,
-      month: month,
-      image_url: filePath,
-    });
-    if (dbError) throw dbError;
+    // upsertにより重複あれば更新。なければ新規追加。
+    const { error: dbError } = await supabase.from("campaign").upsert(
+      {
+        year,
+        month,
+        image_url: filePath,
+      },
+      { onConflict: "year,month" },
+    );
+
+    if (dbError) {
+      setMessage("画像のアップロードに失敗しました");
+      return;
+    }
   } catch (error) {
-    console.error("画像アップロードエラー", error);
+    setMessage("画像のアップロードに失敗しました");
   }
+  setMessage("画像のアップロードに成功しました");
 };
