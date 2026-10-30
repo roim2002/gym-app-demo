@@ -11,11 +11,12 @@ import {
 import { TitleText } from "../components/TitleText";
 import { imageUpload } from "../components/ImageUpload";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HiUpload } from "react-icons/hi";
 import { Header } from "../components/Header";
 import { BodyBox } from "../components/BodyBox";
 import { PrimaryButton } from "../components/PrimaryButton";
+import supabase from "../utils/supabase";
 
 export const CampaignEddit = () => {
   const navigate = useNavigate();
@@ -26,6 +27,36 @@ export const CampaignEddit = () => {
   const [message, setMessage] = useState("");
 
   const [image, setImage] = useState<File | null>(null);
+
+  // 認証状態の確認とリダイレクト
+  useEffect(() => {
+    const checkAdmin = async () => {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      // 未認証ユーザーを弾く
+      if (userError || !user) {
+        navigate("/", { replace: true });
+        return;
+      }
+
+      // ログインユーザーが管理者かをチェックするため
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("is_admin")
+        .eq("id", user.id)
+        .single();
+
+      // 非管理者を弾く
+      if (error || !data?.is_admin) {
+        navigate("/", { replace: true });
+        return;
+      }
+    };
+    checkAdmin();
+  }, [navigate]);
 
   return (
     <Box width="100%" mx="auto" textAlign="center">

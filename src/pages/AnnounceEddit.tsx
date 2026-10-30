@@ -12,8 +12,35 @@ export const AnnounceEddit = () => {
   const [input, setInput] = useState<string>("");
   const [message, setMessage] = useState("");
 
-  // 現在保存中のデータを取得
+  // 認証状態の確認と現在保存中のデータの取得
   useEffect(() => {
+    const checkAdmin = async () => {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      console.log(user);
+
+      // 一般ユーザーを弾く
+      if (userError || !user) {
+        navigate("/", { replace: true });
+        return;
+      }
+
+      // ログインユーザーが管理者かをチェックするため
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("is_admin")
+        .eq("id", user.id)
+        .single();
+
+      // 非管理者を弾く
+      if (error || !data?.is_admin) {
+        navigate("/", { replace: true });
+        return;
+      }
+    };
     const fetchAnnouncements = async () => {
       // 現在保存中のデータを取得
       const { data, error } = await supabase
@@ -23,16 +50,16 @@ export const AnnounceEddit = () => {
         .maybeSingle();
 
       if (error) {
-        console.error("データの取得に失敗しました", error);
+        setMessage("通信に失敗しました");
         return;
       }
       if (data) {
         setInput(data.text);
       }
     };
-
+    checkAdmin();
     fetchAnnouncements();
-  }, []);
+  }, [navigate]);
 
   const onSubmit = async () => {
     // データを更新から
@@ -42,10 +69,10 @@ export const AnnounceEddit = () => {
       .eq("id", 1);
 
     if (error) {
-      setMessage("更新に失敗しました");
+      setMessage("更新に失敗しました。(Update failed.)");
       return;
     }
-    setMessage("正常に登録されました");
+    setMessage("正常に登録されました。");
   };
   return (
     <Box width="100%" mx="auto" textAlign="center">

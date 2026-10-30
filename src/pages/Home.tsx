@@ -47,40 +47,31 @@ export const Home = () => {
       {/* ここから先、管理者と一般ユーザーでボタンの配置を変える */}
       {isAdmin === true && (
         <BodyBox>
-          <PrimaryButton onClick={() => navigate("/penalty")} width="80%">
+          <PrimaryButton onClick={() => navigate("/penalty")}>
             解約月計算
           </PrimaryButton>
-          <PrimaryButton onClick={() => navigate("/campaign")} width="80%">
+          <PrimaryButton onClick={() => navigate("/campaign")}>
             特典一覧
           </PrimaryButton>
-          <PrimaryButton
-            onClick={() => navigate("/campaign/eddit")}
-            width="80%"
-          >
+          <PrimaryButton onClick={() => navigate("/campaign/eddit")}>
             特典編集
           </PrimaryButton>
-          <PrimaryButton onClick={() => navigate("/shift")} width="80%">
+          <PrimaryButton onClick={() => navigate("/shift")}>
             シフト
           </PrimaryButton>
-          <PrimaryButton onClick={() => navigate("/shift/eddit")} width="80%">
+          <PrimaryButton onClick={() => navigate("/shift/eddit")}>
             シフト更新
           </PrimaryButton>
-          <PrimaryButton onClick={() => navigate("/notepad")} width="80%">
+          <PrimaryButton onClick={() => navigate("/notepad")}>
             メモ帳
           </PrimaryButton>
-          <PrimaryButton onClick={() => navigate("/announce")} width="80%">
+          <PrimaryButton onClick={() => navigate("/announce")}>
             周知事項
           </PrimaryButton>
-          <PrimaryButton
-            onClick={() => navigate("/announce/eddit")}
-            width="80%"
-          >
+          <PrimaryButton onClick={() => navigate("/announce/eddit")}>
             周知事項編集
           </PrimaryButton>
-          <PrimaryButton
-            onClick={() => navigate("/usermanagement")}
-            width="80%"
-          >
+          <PrimaryButton onClick={() => navigate("/usermanagement")}>
             ユーザー管理
           </PrimaryButton>
         </BodyBox>

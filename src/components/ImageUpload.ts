@@ -16,43 +16,47 @@ export const imageUpload = async (props: {
   } = await supabase.auth.getUser();
 
   if (userError) {
-    console.error("ユーザーID取得エラー", userError.message);
+    setMessage("通信に失敗しました");
     return;
   }
   if (!user) return;
   const userId = user.id; // ログイン中のユーザーID
 
   // 画像処理
-  try {
-    if (!year || !month || !image) {
-      setMessage("月、もしくは画像が選択されていません");
-      return;
-    }
+  if (!year || !month || !image) {
+    setMessage("月、もしくは画像が選択されていません");
+    return;
+  }
 
-    const filePath = `${userId}/${crypto.randomUUID()}`; // ユニークなファイル名を生成
+  const filePath = `${userId}/${crypto.randomUUID()}`; // ユニークなファイル名を生成
 
-    // 画像アップロード
-    const { error: uploadError } = await supabase.storage
-      .from("campaign-images")
-      .upload(filePath, image);
-    if (uploadError) throw uploadError;
-    // 画像パスと合わせてDBに登録
-    // upsertにより重複あれば更新。なければ新規追加。
-    const { error: dbError } = await supabase.from("campaign").upsert(
-      {
-        year,
-        month,
-        image_url: filePath,
-      },
-      { onConflict: "year,month" },
+  // ストレージに画像アップロード
+  const { error: uploadError } = await supabase.storage
+    .from("campaign-images")
+    .upload(filePath, image);
+
+  if (uploadError) {
+    setMessage(
+      "画像のアップロードに失敗しました。(The image could not be saved to storage.)",
     );
+    return;
+  }
+  // 画像パスと合わせてDBに登録
+  // upsertにより重複あれば更新。なければ新規追加。
+  const { error: dbError } = await supabase.from("campaign").upsert(
+    {
+      year,
+      month,
+      image_url: filePath,
+    },
+    { onConflict: "year,month" },
+  );
 
-    if (dbError) {
-      setMessage("画像のアップロードに失敗しました");
-      return;
-    }
-  } catch (error) {
-    setMessage("画像のアップロードに失敗しました");
+  if (dbError) {
+    setMessage(
+      "画像のアップロードに失敗しました。(The image could not be registered in the table.)",
+    );
+    return;
   }
   setMessage("画像のアップロードに成功しました");
 };

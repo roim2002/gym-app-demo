@@ -73,6 +73,21 @@ export const UserManagement = () => {
   const onDeleteUser = async () => {
     if (!selectedUser) return;
 
+    // Authentication Usersから削除
+    // invokeを使い削除対象のユーザーIDをindex.tsに運ぶ
+    const { error: authenticationUsersError } = await supabase.functions.invoke(
+      "delete-user",
+      {
+        body: { userId: selectedUser.id },
+      },
+    );
+    if (authenticationUsersError) {
+      console.log("削除エラーの分岐に入りました", authenticationUsersError);
+      setMessage("削除に失敗しました");
+      setIsOpen(false);
+      return;
+    }
+
     // profilesテーブルから削除
     const { error: deleteError } = await supabase
       .from("profiles")
@@ -82,19 +97,6 @@ export const UserManagement = () => {
     if (deleteError) {
       setMessage("削除に失敗しました");
       console.log(deleteError);
-      return;
-    }
-    // Authentication Usersからも削除
-    // invokeを使い削除対象のユーザーIDをindex.tsに運ぶ
-    const { error: authenticationUsersError } = await supabase.functions.invoke(
-      "delete-user",
-      {
-        body: { userId: selectedUser.id },
-      },
-    );
-    if (authenticationUsersError) {
-      setMessage("削除に失敗しました");
-      console.log(authenticationUsersError);
       return;
     }
 
@@ -135,7 +137,7 @@ export const UserManagement = () => {
               </li>
             ))}
           </ul>
-          <Text>{message}</Text>
+          <Text color="black">{message}</Text>
         </BodyBox>
         <Box marginTop="20px">
           <PrimaryButton onClick={() => navigate(-1)}>戻る</PrimaryButton>

@@ -1,4 +1,4 @@
-import { Box, Textarea } from "@chakra-ui/react";
+import { Box, Textarea, Text } from "@chakra-ui/react";
 import { TitleText } from "../components/TitleText";
 import { useEffect, useState } from "react";
 import supabase from "../utils/supabase";
@@ -10,6 +10,7 @@ import { BodyBox } from "../components/BodyBox";
 export const Announce = () => {
   const [data, setData] = useState("");
   const navigate = useNavigate();
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     const fetchAnnouncements = async () => {
@@ -18,14 +19,18 @@ export const Announce = () => {
         .from("announcements")
         .select("text")
         .eq("id", 1)
-        .maybeSingle();
+        .single();
 
       if (error) {
         console.error("データの取得に失敗しました", error);
+        setErrorMessage(
+          "データの取得に失敗しました。(Failed to retrieve information from the table.)",
+        );
         return;
       }
       if (data) {
         setData(data.text);
+        setErrorMessage("");
       }
     };
 
@@ -47,6 +52,7 @@ export const Announce = () => {
           height="50vh"
           borderColor="gray.500"
         />
+        {errorMessage && <Text color="red.500">{errorMessage}</Text>}
       </BodyBox>
 
       <Box marginTop="20px">

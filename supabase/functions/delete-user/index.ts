@@ -29,6 +29,12 @@ export default {
       .eq("id", currentUserId)
       .single();
 
+    console.log("管理者チェック結果", {
+      currentUserId,
+      authData,
+      authError,
+    });
+
     if (authError || authData?.is_admin !== true) {
       return Response.json(
         { error: "管理者権限がありません" },

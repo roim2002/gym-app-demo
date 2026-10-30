@@ -21,6 +21,7 @@ export const Shift = () => {
   const [currentYear, setCurrentYear] = useState(0);
   const [currentMonth, setCurrentMonth] = useState(0);
   const [imageUrl, setImageUrl] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (inputDate.length === 0) return;
@@ -30,6 +31,7 @@ export const Shift = () => {
       year: currentYear,
       month: currentMonth,
       setImageUrl: setImageUrl,
+      setErrorMessage,
     });
   }, [inputDate]);
 
@@ -81,6 +83,7 @@ export const Shift = () => {
           選択中の年: {currentYear}、選択中の月: {currentMonth}
         </Text>
         <Image rounded="md" width="90%" src={imageUrl} alt="" />
+        {errorMessage && <Text color="red.500">{errorMessage}</Text>}
       </BodyBox>
 
       <Box marginTop="20px">
