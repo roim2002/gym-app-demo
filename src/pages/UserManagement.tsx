@@ -24,19 +24,6 @@ export const UserManagement = () => {
   // 削除実行後のメッセージ
   const [message, setMessage] = useState("");
 
-  // ユーザー一覧を取得するための useEffect フック
-  const fetchUsers = async () => {
-    const { data, error } = await supabase.from("profiles").select("id,name");
-
-    if (error) {
-      console.log("下記エラーが発生しました:", error);
-      return;
-    }
-
-    setUsers(data ?? []);
-    console.log("取得したユーザー一覧:", data);
-  };
-
   // 認証状態の確認とリダイレクト
   useEffect(() => {
     const checkAdmin = async () => {
@@ -66,8 +53,20 @@ export const UserManagement = () => {
         return;
       }
       // 管理者なら画面を表示
-      setIsLoading(false);
       await fetchUsers();
+      setIsLoading(false);
+    };
+    // ユーザー一覧を取得するための useEffect フック
+    const fetchUsers = async () => {
+      const { data, error } = await supabase.from("profiles").select("id,name");
+
+      if (error) {
+        console.log("下記エラーが発生しました:", error);
+        return;
+      }
+
+      setUsers(data ?? []);
+      console.log("取得したユーザー一覧:", data);
     };
     checkAdmin();
   }, [navigate]);
@@ -91,12 +90,12 @@ export const UserManagement = () => {
     }
 
     // profilesテーブルからも削除
-    const { error: deleteError } = await supabase
+    const { count, error: deleteError } = await supabase
       .from("profiles")
-      .delete()
+      .delete({ count: "exact" })
       .eq("id", selectedUser.id);
 
-    if (deleteError) {
+    if (deleteError || count !== 1) {
       setMessage("削除に失敗しました");
       console.log(deleteError);
       return;
@@ -105,7 +104,6 @@ export const UserManagement = () => {
     setIsOpen(false);
     setSelectedUser(null);
     setMessage("削除に成功しました");
-    await fetchUsers();
   };
 
   if (isLoading) {
@@ -121,7 +119,10 @@ export const UserManagement = () => {
         <BodyBox>
           <ul style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             {users.map((user) => (
-              <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <li
+                key={user.id}
+                style={{ display: "flex", alignItems: "center", gap: "8px" }}
+              >
                 <Text
                   color="#000000"
                   width="200px"
