@@ -27,6 +27,7 @@ export const ShiftEddit = () => {
   const [message, setMessage] = useState("");
 
   const [image, setImage] = useState<File | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   // 認証状態の確認とリダイレクト
   useEffect(() => {
@@ -54,9 +55,15 @@ export const ShiftEddit = () => {
         navigate("/", { replace: true });
         return;
       }
+      // 管理者なら画面を表示
+      setIsLoading(false);
     };
     checkAdmin();
   }, [navigate]);
+
+  if (isLoading) {
+    return <Text>読み込み中...</Text>;
+  }
 
   return (
     <Box width="100%" mx="auto" textAlign="center">

@@ -17,6 +17,7 @@ export const UserManagement = () => {
   const navigate = useNavigate();
   const [users, setUsers] = useState<usersType[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   // const [selectedUser, setSelectedUser] = useState([]);
   // 1人分のユーザーを取得したいため、<usersType or null>としている。
   const [selectedUser, setSelectedUser] = useState<usersType | null>(null);
@@ -64,6 +65,8 @@ export const UserManagement = () => {
         navigate("/", { replace: true });
         return;
       }
+      // 管理者なら画面を表示
+      setIsLoading(false);
       await fetchUsers();
     };
     checkAdmin();
@@ -82,13 +85,12 @@ export const UserManagement = () => {
       },
     );
     if (authenticationUsersError) {
-      console.log("削除エラーの分岐に入りました", authenticationUsersError);
       setMessage("削除に失敗しました");
       setIsOpen(false);
       return;
     }
 
-    // profilesテーブルから削除
+    // profilesテーブルからも削除
     const { error: deleteError } = await supabase
       .from("profiles")
       .delete()
@@ -105,6 +107,10 @@ export const UserManagement = () => {
     setMessage("削除に成功しました");
     await fetchUsers();
   };
+
+  if (isLoading) {
+    return <Text>読み込み中...</Text>;
+  }
 
   return (
     <>

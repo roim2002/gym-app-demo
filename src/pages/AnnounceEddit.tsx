@@ -11,6 +11,7 @@ export const AnnounceEddit = () => {
   const navigate = useNavigate();
   const [input, setInput] = useState<string>("");
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   // 認証状態の確認と現在保存中のデータの取得
   useEffect(() => {
@@ -40,7 +41,11 @@ export const AnnounceEddit = () => {
         navigate("/", { replace: true });
         return;
       }
+      // 管理者と確認できた場合のみ実行
+      await fetchAnnouncements();
+      setIsLoading(false);
     };
+
     const fetchAnnouncements = async () => {
       // 現在保存中のデータを取得
       const { data, error } = await supabase
@@ -58,22 +63,32 @@ export const AnnounceEddit = () => {
       }
     };
     checkAdmin();
-    fetchAnnouncements();
   }, [navigate]);
 
   const onSubmit = async () => {
     // データを更新から
-    const { error } = await supabase
+    const { count, error } = await supabase
       .from("announcements")
-      .update({ text: input })
+      .update({ text: input }, { count: "exact" })
       .eq("id", 1);
 
     if (error) {
       setMessage("更新に失敗しました。(Update failed.)");
       return;
     }
+
+    // 1件以上更新できない=>管理者じゃない場合
+    if (count !== 1) {
+      setMessage("更新に失敗しました。(User isn't admin user.)");
+      return;
+    }
+
     setMessage("正常に登録されました。");
   };
+  if (isLoading) {
+    return <Text>読み込み中...</Text>;
+  }
+
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>

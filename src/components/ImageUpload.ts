@@ -43,19 +43,24 @@ export const imageUpload = async (props: {
   }
   // 画像パスと合わせてDBに登録
   // upsertにより重複あれば更新。なければ新規追加。
-  const { error: dbError } = await supabase.from("campaign").upsert(
+  const { count, error: dbError } = await supabase.from("campaign").upsert(
     {
       year,
       month,
       image_url: filePath,
     },
-    { onConflict: "year,month" },
+    { onConflict: "year,month", count: "exact" },
   );
 
   if (dbError) {
     setMessage(
       "画像のアップロードに失敗しました。(The image could not be registered in the table.)",
     );
+    return;
+  }
+  // 1件以上更新できない=>管理者じゃない場合
+  if (count !== 1) {
+    setMessage("更新に失敗しました。(User isn't admin user.)");
     return;
   }
   setMessage("画像のアップロードに成功しました");
