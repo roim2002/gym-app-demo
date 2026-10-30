@@ -119,7 +119,7 @@ export const UserManagement = () => {
           <TitleText>ユーザー管理</TitleText>
         </Header>
         <BodyBox>
-          <ul>
+          <ul style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             {users.map((user) => (
               <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Text
