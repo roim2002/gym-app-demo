@@ -1,7 +1,7 @@
 // return値はnumberもしくはnull
 export const calcPenaltyCost = (
-  year: string,
-  month: string,
+  year: number | null,
+  month: number | null,
   plan: string,
 ): number | null => {
   // いずれか空ならnullを返す。

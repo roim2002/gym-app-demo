@@ -17,32 +17,41 @@ export const Penalty = () => {
   const navigate = useNavigate();
   const [plan, setPlan] = useState("");
   const [penaltyCost, setPenaltyCost] = useState<number | null>(null);
-  const [month, setMonth] = useState("");
-  const [year, setYear] = useState("");
+  const [month, setMonth] = useState<number | null>(null);
+  const [year, setYear] = useState<number | null>(null);
+  const date = new Date(Number(year), Number(month) - 1, 1);
+  const cancellationDate = new Date(date);
+  if (year && month && plan) {
+    if (plan === "premium") {
+      cancellationDate.setFullYear(cancellationDate.getFullYear() + 1);
+    } else if (plan === "standard") {
+      cancellationDate.setMonth(cancellationDate.getMonth() + 6);
+    }
+  }
 
   const joinMonths = createListCollection({
     items: [
-      { label: "1月", value: 1 },
-      { label: "2月", value: 2 },
-      { label: "3月", value: 3 },
-      { label: "4月", value: 4 },
-      { label: "5月", value: 5 },
-      { label: "6月", value: 6 },
-      { label: "7月", value: 7 },
-      { label: "8月", value: 8 },
-      { label: "9月", value: 9 },
-      { label: "10月", value: 10 },
-      { label: "11月", value: 11 },
-      { label: "12月", value: 12 },
+      { label: "1月", value: "1" },
+      { label: "2月", value: "2" },
+      { label: "3月", value: "3" },
+      { label: "4月", value: "4" },
+      { label: "5月", value: "5" },
+      { label: "6月", value: "6" },
+      { label: "7月", value: "7" },
+      { label: "8月", value: "8" },
+      { label: "9月", value: "9" },
+      { label: "10月", value: "10" },
+      { label: "11月", value: "11" },
+      { label: "12月", value: "12" },
     ],
   });
 
   const joinYears = createListCollection({
     items: [
-      { label: "2025年", value: 2025 },
-      { label: "2026年", value: 2026 },
-      { label: "2027年", value: 2027 },
-      { label: "2028年", value: 2028 },
+      { label: "2025年", value: "2025" },
+      { label: "2026年", value: "2026" },
+      { label: "2027年", value: "2027" },
+      { label: "2028年", value: "2028" },
     ],
   });
 
@@ -66,8 +75,8 @@ export const Penalty = () => {
         <Select.Root
           collection={joinMonths}
           width="90%"
-          value={[month]}
-          onValueChange={(e) => setMonth(e.value[0])}
+          value={[String(month)]}
+          onValueChange={(e) => setMonth(Number(e.value[0]))}
         >
           <Select.HiddenSelect />
           <Select.Label color="#757575" textAlign="left">
@@ -102,8 +111,8 @@ export const Penalty = () => {
         <Select.Root
           collection={joinYears}
           width="90%"
-          value={[year]}
-          onValueChange={(e) => setYear(e.value[0])}
+          value={[String(year)]}
+          onValueChange={(e) => setYear(Number(e.value[0]))}
         >
           <Select.HiddenSelect />
           <Select.Label color="#757575" textAlign="left">
@@ -167,30 +176,20 @@ export const Penalty = () => {
           </Portal>
         </Select.Root>
 
-        {(penaltyCost && plan === "premium" && (
-          <Text color="#000000" width="90%">
-            {year + 1}年{month}月までに退会すると違約金が{penaltyCost}
-            円発生します。
-          </Text>
-        )) ||
-          (penaltyCost && plan === "standard" && (
+        {penaltyCost !== null && year && month && (
+          <>
             <Text color="#000000" width="90%">
-              {year}年{month + 6}月までに退会すると違約金が{penaltyCost}
+              {cancellationDate.getFullYear()}年
+              {cancellationDate.getMonth() + 1}月までに退会すると違約金が
+              {penaltyCost}
               円発生します。
             </Text>
-          ))}
-
-        {(penaltyCost && plan === "premium" && (
-          <Text color="#000000" width="90%">
-            解約申請は{Number(year) + 1}年{month}月10日から行うと発生しません。
-          </Text>
-        )) ||
-          (penaltyCost && plan === "standard" && (
             <Text color="#000000" width="90%">
-              解約申請は{Number(year)}年{month + 6}
-              月10日から行うと発生しません。
+              解約申請は{cancellationDate.getFullYear()}年
+              {cancellationDate.getMonth() + 1}月10日から行うと発生しません。
             </Text>
-          ))}
+          </>
+        )}
       </BodyBox>
 
       <Box marginTop="20px">
