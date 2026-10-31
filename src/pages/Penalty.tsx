@@ -19,8 +19,10 @@ export const Penalty = () => {
   const [penaltyCost, setPenaltyCost] = useState<number | null>(null);
   const [month, setMonth] = useState<number | null>(null);
   const [year, setYear] = useState<number | null>(null);
-  const date = new Date(Number(year), Number(month) - 1, 1);
-  const cancellationDate = new Date(date);
+  // 日付計算機能をもったインスタンス(cancellationDate)を作成
+  const cancellationDate = new Date(Number(year), Number(month) - 1);
+
+  // 全項目入力時に、解約年月のset関数を実行
   if (year && month && plan) {
     if (plan === "premium") {
       cancellationDate.setFullYear(cancellationDate.getFullYear() + 1);
@@ -55,7 +57,7 @@ export const Penalty = () => {
     ],
   });
 
-  const plans = createListCollection({
+  const joinPlans = createListCollection({
     items: [
       { label: "プレミアムプラン", value: "premium" },
       { label: "スタンダードプラン", value: "standard" },
@@ -75,13 +77,16 @@ export const Penalty = () => {
         <Select.Root
           collection={joinMonths}
           width="90%"
-          value={[String(month)]}
-          onValueChange={(e) => setMonth(Number(e.value[0]))}
+          value={month !== null ? [String(month)] : []}
+          onValueChange={(e) =>
+            setMonth(e.value.length > 0 ? Number(e.value[0]) : null)
+          }
         >
           <Select.HiddenSelect />
           <Select.Label color="#757575" textAlign="left">
             入会月を選択
           </Select.Label>
+
           <Select.Control>
             <Select.Trigger>
               <Select.ValueText color="#757575" placeholder="入会月" />
@@ -90,6 +95,7 @@ export const Penalty = () => {
               <Select.Indicator />
             </Select.IndicatorGroup>
           </Select.Control>
+
           <Portal>
             <Select.Positioner>
               <Select.Content>
@@ -145,7 +151,7 @@ export const Penalty = () => {
         </Select.Root>
 
         <Select.Root
-          collection={plans}
+          collection={joinPlans}
           width="90%"
           value={[plan]}
           onValueChange={(e) => setPlan(e.value[0])}
@@ -165,7 +171,7 @@ export const Penalty = () => {
           <Portal>
             <Select.Positioner>
               <Select.Content>
-                {plans.items.map((plan) => (
+                {joinPlans.items.map((plan) => (
                   <Select.Item color="#757575" item={plan} key={plan.value}>
                     {plan.label}
                     <Select.ItemIndicator />

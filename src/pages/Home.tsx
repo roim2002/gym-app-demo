@@ -23,6 +23,7 @@ export const Home = () => {
       // ここを経由することで、userがnullである可能性を排除
       if (userError || !user) {
         console.error("ユーザー取得失敗", userError);
+        navigate("/login", { replace: true });
         return;
       }
 
