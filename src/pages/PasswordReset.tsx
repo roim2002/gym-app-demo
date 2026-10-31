@@ -25,6 +25,7 @@ export const PasswordReset = () => {
 
   const onSubmit = async ({ email }: ResetForm) => {
     setMessage("");
+    setErrorMessage("");
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/newpassword`,
@@ -35,7 +36,7 @@ export const PasswordReset = () => {
       }
 
       setMessage(
-        "記入されたメールアドレス宛に確認メールを送信しました。メールが届いたらリンクを開いてください。",
+        "入力されたメールアドレスが登録されている場合、再設定メールを送信します。メールをご確認ください。",
       );
       reset();
     } catch {

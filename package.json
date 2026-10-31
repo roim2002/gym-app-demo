@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vite preview"
+    "test": "vitest"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.37.0",
@@ -39,6 +39,6 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.69.0",
     "vite": "^8.3.0",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.5"
   }
 }
