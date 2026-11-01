@@ -70,7 +70,7 @@ export const Regist = () => {
           <Field.Label color="#757575">メールアドレスを入力</Field.Label>
           <Input
             color="#000000"
-            type="text"
+            type="email"
             {...register("email", { required: "メールアドレスが未入力です" })}
           />
           <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
