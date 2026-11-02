@@ -20,7 +20,7 @@ export const Regist = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<RegistForm>({});
 
@@ -91,10 +91,16 @@ export const Regist = () => {
         <Button width="100px" onClick={() => navigate(-1)}>
           戻る
         </Button>
-        <PrimaryButton width="100px" onClick={handleSubmit(onSubmit)}>
+        <PrimaryButton
+          width="100px"
+          disabled={isSubmitting}
+          onClick={handleSubmit(onSubmit)}
+        >
           送信
         </PrimaryButton>
       </Box>
     </Box>
   );
 };
+
+// 送信連打を回避するためisSubmittingを使って、送信中はボタンを押せないようにする
