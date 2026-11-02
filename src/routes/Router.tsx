@@ -14,6 +14,7 @@ import { ShiftEddit } from "../pages/ShiftEddit";
 import { Announce } from "../pages/Announce";
 import { AnnounceEddit } from "../pages/AnnounceEddit";
 import { NewPassword } from "../pages/NewPassword";
+import { ProtectedRoute } from "./ProtectedRoute";
 
 export const Router = () => {
   return (
@@ -21,18 +22,20 @@ export const Router = () => {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/regist" element={<Regist />} />
-      <Route path="/usermanagement" element={<UserManagement />} />
       <Route path="/passwordreset" element={<PasswordReset />} />
-      <Route path="/newpassword" element={<NewPassword />} />
-      <Route path="/campaign" element={<Campaign />} />
-      <Route path="/campaign/eddit" element={<CampaignEddit />} />
-      <Route path="/penalty" element={<Penalty />} />
-      <Route path="/notepad" element={<Notepad />} />
-      <Route path="/shift" element={<Shift />} />
-      <Route path="/shift/eddit" element={<ShiftEddit />} />
-      <Route path="/announce" element={<Announce />} />
-      <Route path="/announce/eddit" element={<AnnounceEddit />} />
       <Route path="*" element={<NotFound />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/usermanagement" element={<UserManagement />} />
+        <Route path="/newpassword" element={<NewPassword />} />
+        <Route path="/campaign" element={<Campaign />} />
+        <Route path="/campaign/eddit" element={<CampaignEddit />} />
+        <Route path="/penalty" element={<Penalty />} />
+        <Route path="/notepad" element={<Notepad />} />
+        <Route path="/shift" element={<Shift />} />
+        <Route path="/shift/eddit" element={<ShiftEddit />} />
+        <Route path="/announce" element={<Announce />} />
+        <Route path="/announce/eddit" element={<AnnounceEddit />} />
+      </Route>
     </Routes>
   );
 };

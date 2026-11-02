@@ -51,7 +51,7 @@ export const shiftDownload = async (props: {
   // 署名付きURLを作成して、画像の有効期限を設定（例: 1時間）
   const { data: urlData, error: urlError } = await supabase.storage
     .from("shift-images")
-    .createSignedUrl(imageData.image_url, 3600); //仮URLの有効期限を1時間に設定
+    .createSignedUrl(imageData.image_url, 60); //仮URLの有効期限を1時間に設定
 
   if (urlError) {
     console.error("署名付きURLの作成エラー:", urlError);

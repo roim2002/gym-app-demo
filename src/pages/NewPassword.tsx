@@ -16,7 +16,7 @@ export const NewPassword = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<ResetForm>({
     defaultValues: {
@@ -102,7 +102,11 @@ export const NewPassword = () => {
           <Button width="125px" onClick={() => navigate("/login")}>
             ログイン画面へ
           </Button>
-          <PrimaryButton width="125px" onClick={handleSubmit(onSubmit)}>
+          <PrimaryButton
+            width="125px"
+            disabled={isSubmitting}
+            onClick={handleSubmit(onSubmit)}
+          >
             送信
           </PrimaryButton>
         </Box>

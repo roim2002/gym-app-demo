@@ -27,6 +27,7 @@ export const Home = () => {
         return;
       }
 
+      // supabaseのprofilesテーブルから、ログイン中のユーザーが管理者かどうかを取得
       const { data: userIsAdmin, error: userIsAdminError } = await supabase
         .from("profiles")
         .select("is_admin")
@@ -45,7 +46,6 @@ export const Home = () => {
       <Header>
         <TitleText>機能一覧</TitleText>
       </Header>
-      {/* ここから先、管理者と一般ユーザーでボタンの配置を変える */}
       {isAdmin === true && (
         <BodyBox>
           <PrimaryButton onClick={() => navigate("/penalty")}>
@@ -75,6 +75,9 @@ export const Home = () => {
           <PrimaryButton onClick={() => navigate("/usermanagement")}>
             ユーザー管理
           </PrimaryButton>
+          <PrimaryButton onClick={() => navigate("/newpassword")}>
+            パスワード変更
+          </PrimaryButton>
         </BodyBox>
       )}
       {isAdmin === false && (
@@ -93,6 +96,9 @@ export const Home = () => {
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/announce")}>
             周知事項
+          </PrimaryButton>
+          <PrimaryButton onClick={() => navigate("/newpassword")}>
+            パスワード変更
           </PrimaryButton>
         </BodyBox>
       )}
