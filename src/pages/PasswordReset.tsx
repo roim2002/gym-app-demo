@@ -21,7 +21,11 @@ export const PasswordReset = () => {
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<ResetForm>({});
+  } = useForm<ResetForm>({
+    defaultValues: {
+      email: "",
+    },
+  });
 
   const onSubmit = async ({ email }: ResetForm) => {
     setMessage("");
@@ -39,7 +43,7 @@ export const PasswordReset = () => {
         "入力されたメールアドレスが登録されている場合、再設定メールを送信します。メールをご確認ください。",
       );
       reset();
-    } catch {
+    } catch (error) {
       setErrorMessage("通信に失敗しました。もう一度試してください。");
     }
   };

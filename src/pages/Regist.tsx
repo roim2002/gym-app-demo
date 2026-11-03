@@ -22,7 +22,13 @@ export const Regist = () => {
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<RegistForm>({});
+  } = useForm<RegistForm>({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+  });
 
   const onSubmit = async ({ name, email, password }: RegistForm) => {
     setMessage("");

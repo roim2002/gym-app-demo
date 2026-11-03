@@ -48,9 +48,7 @@ export const NewPassword = () => {
       setMessage("パスワードの再設定が完了しました。");
       reset();
     } catch (error) {
-      setErrorMessage(
-        "パスワードの再設定に失敗しました。もう一度試してください。",
-      );
+      setErrorMessage("通信に失敗しました。もう一度試してください。");
     }
   };
   return (

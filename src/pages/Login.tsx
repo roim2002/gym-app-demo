@@ -25,18 +25,14 @@ export const Login = () => {
   const onSubmit = async ({ email, password }: LoginForm) => {
     setErrorMessage("");
 
-    try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-
-      if (error) throw new Error("ログインに失敗しました");
+    const { error: loginError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    if (loginError) {
+      setErrorMessage("ログインに失敗しました");
+    } else {
       navigate("/");
-    } catch (error) {
-      if (error instanceof Error) {
-        setErrorMessage("ログインに失敗しました");
-      }
     }
   };
 
