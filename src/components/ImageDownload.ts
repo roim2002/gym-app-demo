@@ -53,10 +53,11 @@ export const imageDownload = async (props: {
     .from("campaign-images")
     .createSignedUrl(imageData.image_url, 60); //仮URLの有効期限を1時間に設定
 
-  if (urlError) {
+  if (urlError || !urlData?.signedUrl) {
     console.error("署名付きURLの作成エラー:", urlError);
     setErrorMessage("画像が存在しません。(No images in storage.)");
     return;
   }
-  setImageUrl(urlData.signedUrl); //sinedUrlは署名付きURLを返すプロパティ
+
+  setImageUrl(urlData.signedUrl);
 };

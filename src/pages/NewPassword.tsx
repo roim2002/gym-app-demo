@@ -97,8 +97,8 @@ export const NewPassword = () => {
         )}
 
         <Box display="flex" marginTop="20px" justifyContent="center" gap="20px">
-          <Button width="125px" onClick={() => navigate("/login")}>
-            ログイン画面へ
+          <Button width="125px" onClick={() => navigate(-1)}>
+            戻る
           </Button>
           <PrimaryButton
             width="125px"

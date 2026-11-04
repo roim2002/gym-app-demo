@@ -25,12 +25,11 @@ export const Campaign = () => {
 
   useEffect(() => {
     if (inputDate.length === 0) return;
-    setCurrentYear(inputDate[0].year);
-    setCurrentMonth(inputDate[0].month);
+
     imageDownload({
-      year: currentYear,
-      month: currentMonth,
-      setImageUrl: setImageUrl,
+      year: inputDate[0].year,
+      month: inputDate[0].month,
+      setImageUrl,
       setErrorMessage,
     });
   }, [inputDate]);

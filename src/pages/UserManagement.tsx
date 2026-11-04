@@ -69,7 +69,7 @@ export const UserManagement = () => {
       console.log("取得したユーザー一覧:", data);
     };
     checkAdmin();
-  }, [navigate]);
+  }, [navigate, message]);
 
   // 削除処理
   const onDeleteUser = async () => {
