@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { imageDownload } from "../components/ImageDownload";
 
-// モック関数を作成
+// Supabaseのモック
+// vi.hoistedを使うことで、モック関数をテストの外側で定義し、テスト内で使用できるようにする
 const { mockGetUser, mockSingle, mockCreateSignedUrl, mockEq } = vi.hoisted(
   () => ({
     mockGetUser: vi.fn(),

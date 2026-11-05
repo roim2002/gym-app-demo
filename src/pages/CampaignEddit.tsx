@@ -39,7 +39,7 @@ export const CampaignEddit = () => {
 
       // 未認証ユーザーを弾く
       if (userError || !user) {
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
         return;
       }
 
@@ -52,7 +52,7 @@ export const CampaignEddit = () => {
 
       // 非管理者を弾く
       if (error || !data?.is_admin) {
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
         return;
       }
       // 管理者なら画面を表示

@@ -19,7 +19,7 @@ export const shiftDownload = async (props: {
   setErrorMessage("");
 
   if (userError) {
-    console.error("ユーザー未ログインエラー", userError.message);
+    setErrorMessage("通信に失敗しました");
     return;
   }
   if (!user) return;
@@ -48,15 +48,16 @@ export const shiftDownload = async (props: {
     return;
   }
 
-  // 署名付きURLを作成して、画像の有効期限を設定（例: 1時間）
+  // 署名付きURLを作成して、画像の有効期限を設定
   const { data: urlData, error: urlError } = await supabase.storage
     .from("shift-images")
-    .createSignedUrl(imageData.image_url, 60); //仮URLの有効期限を1時間に設定
+    .createSignedUrl(imageData.image_url, 60); //仮URLの有効期限を60秒に設定
 
-  if (urlError) {
+  if (urlError || !urlData?.signedUrl) {
     console.error("署名付きURLの作成エラー:", urlError);
     setErrorMessage("画像が存在しません。(No images in storage.)");
     return;
   }
-  setImageUrl(urlData.signedUrl); //sinedUrlは署名付きURLを返すプロパティ
+
+  setImageUrl(urlData.signedUrl);
 };
