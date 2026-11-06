@@ -25,7 +25,7 @@ export const AnnounceEddit = () => {
 
       // 一般ユーザーを弾く
       if (userError || !user) {
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
         return;
       }
 
@@ -38,7 +38,7 @@ export const AnnounceEddit = () => {
 
       // 非管理者を弾く
       if (error || !data?.is_admin) {
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
         return;
       }
       // 管理者と確認できた場合のみ実行
@@ -77,9 +77,9 @@ export const AnnounceEddit = () => {
       return;
     }
 
-    // 1件以上更新できない=>管理者じゃない場合
+    // 更新件数がちょうど1件か確認する
     if (count !== 1) {
-      setMessage("更新に失敗しました。(User isn't admin user.)");
+      setMessage("対象の周知事項を更新できませんでした。");
       return;
     }
 

@@ -331,7 +331,7 @@ describe("ShiftEddit", () => {
   });
 
   test("[異常系]一般ユーザーがアクセスした場合リダイレクトする", async () => {
-    // ログイン済みユーザーを用意
+    // 非ログイン済みユーザーを用意
     mockGetUser.mockResolvedValue({
       data: { user: { id: "" } },
       error: null,
