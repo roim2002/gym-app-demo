@@ -79,7 +79,7 @@ export const AnnounceEddit = () => {
 
     // 更新件数がちょうど1件か確認する
     if (count !== 1) {
-      setMessage("対象の周知事項を更新できませんでした。");
+      setMessage("対象の共有事項を更新できませんでした。");
       return;
     }
 
@@ -92,7 +92,7 @@ export const AnnounceEddit = () => {
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>
-        <TitleText>周知事項編集</TitleText>
+        <TitleText>共有事項編集</TitleText>
       </Header>
       <BodyBox>
         <Textarea

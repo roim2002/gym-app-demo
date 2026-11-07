@@ -26,8 +26,9 @@ export const Penalty = () => {
   if (year && month && plan) {
     if (plan === "premium") {
       cancellationDate.setFullYear(cancellationDate.getFullYear() + 1);
+      cancellationDate.setMonth(cancellationDate.getMonth() - 1);
     } else if (plan === "standard") {
-      cancellationDate.setMonth(cancellationDate.getMonth() + 6);
+      cancellationDate.setMonth(cancellationDate.getMonth() + 5);
     }
   }
 
@@ -75,46 +76,6 @@ export const Penalty = () => {
       </Header>
       <BodyBox>
         <Select.Root
-          collection={joinMonths}
-          width="90%"
-          value={month !== null ? [String(month)] : []}
-          onValueChange={(e) =>
-            setMonth(e.value.length > 0 ? Number(e.value[0]) : null)
-          }
-        >
-          <Select.HiddenSelect />
-          <Select.Label color="#757575" textAlign="left">
-            入会月を選択
-          </Select.Label>
-
-          <Select.Control>
-            <Select.Trigger>
-              <Select.ValueText color="#757575" placeholder="入会月" />
-            </Select.Trigger>
-            <Select.IndicatorGroup>
-              <Select.Indicator />
-            </Select.IndicatorGroup>
-          </Select.Control>
-
-          <Portal>
-            <Select.Positioner>
-              <Select.Content>
-                {joinMonths.items.map((joinMonth) => (
-                  <Select.Item
-                    color="#757575"
-                    item={joinMonth}
-                    key={joinMonth.value}
-                  >
-                    {joinMonth.label}
-                    <Select.ItemIndicator />
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Positioner>
-          </Portal>
-        </Select.Root>
-
-        <Select.Root
           collection={joinYears}
           width="90%"
           value={[String(year)]}
@@ -142,6 +103,44 @@ export const Penalty = () => {
                     key={joinYear.value}
                   >
                     {joinYear.label}
+                    <Select.ItemIndicator />
+                  </Select.Item>
+                ))}
+              </Select.Content>
+            </Select.Positioner>
+          </Portal>
+        </Select.Root>
+
+        <Select.Root
+          collection={joinMonths}
+          width="90%"
+          value={month !== null ? [String(month)] : []}
+          onValueChange={(e) =>
+            setMonth(e.value.length > 0 ? Number(e.value[0]) : null)
+          }
+        >
+          <Select.HiddenSelect />
+          <Select.Label color="#757575" textAlign="left">
+            入会月を選択
+          </Select.Label>
+          <Select.Control>
+            <Select.Trigger>
+              <Select.ValueText color="#757575" placeholder="入会月" />
+            </Select.Trigger>
+            <Select.IndicatorGroup>
+              <Select.Indicator />
+            </Select.IndicatorGroup>
+          </Select.Control>
+          <Portal>
+            <Select.Positioner>
+              <Select.Content>
+                {joinMonths.items.map((joinMonth) => (
+                  <Select.Item
+                    color="#757575"
+                    item={joinMonth}
+                    key={joinMonth.value}
+                  >
+                    {joinMonth.label}
                     <Select.ItemIndicator />
                   </Select.Item>
                 ))}

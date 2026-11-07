@@ -40,7 +40,7 @@ export const Announce = () => {
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>
-        <TitleText>周知事項</TitleText>
+        <TitleText>共有事項</TitleText>
       </Header>
       <BodyBox>
         <Textarea
