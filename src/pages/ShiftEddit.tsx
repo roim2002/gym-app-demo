@@ -68,7 +68,7 @@ export const ShiftEddit = () => {
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>
-        <TitleText>シフト表登録</TitleText>
+        <TitleText>シフト表編集</TitleText>
       </Header>
       <BodyBox>
         <Field.Root width="90%">

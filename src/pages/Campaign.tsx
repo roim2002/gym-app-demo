@@ -37,7 +37,7 @@ export const Campaign = () => {
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>
-        <TitleText>特典表</TitleText>
+        <TitleText>特典閲覧</TitleText>
       </Header>
       <BodyBox>
         <DatePicker.Root

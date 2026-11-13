@@ -59,7 +59,7 @@ export const Regist = () => {
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>
-        <TitleText>新規登録画面</TitleText>
+        <TitleText>新規登録</TitleText>
       </Header>
       <BodyBox>
         <Field.Root invalid={!!errors.name} width="90%">

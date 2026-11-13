@@ -72,7 +72,7 @@ export const Penalty = () => {
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>
-        <TitleText>解約月計算機能</TitleText>
+        <TitleText>解約月計算</TitleText>
       </Header>
       <BodyBox>
         <Select.Root

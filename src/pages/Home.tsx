@@ -52,25 +52,25 @@ export const Home = () => {
             解約月計算
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/campaign")}>
-            特典一覧
+            特典閲覧
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/campaign/eddit")}>
             特典編集
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/shift")}>
-            シフト
+            シフト閲覧
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/shift/eddit")}>
-            シフト更新
+            シフト編集
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/notepad")}>
             メモ帳
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/announce")}>
-            周知事項
+            共有事項閲覧
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/announce/eddit")}>
-            周知事項編集
+            共有事項編集
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/usermanagement")}>
             ユーザー管理
@@ -86,16 +86,16 @@ export const Home = () => {
             解約月計算
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/campaign")}>
-            特典一覧
+            特典閲覧
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/shift")}>
-            シフト
+            シフト閲覧
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/notepad")}>
             メモ帳
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/announce")}>
-            周知事項
+            共有事項閲覧
           </PrimaryButton>
           <PrimaryButton onClick={() => navigate("/newpassword")}>
             パスワード変更

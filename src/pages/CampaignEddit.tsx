@@ -68,7 +68,7 @@ export const CampaignEddit = () => {
   return (
     <Box width="100%" mx="auto" textAlign="center">
       <Header>
-        <TitleText>特典登録</TitleText>
+        <TitleText>特典編集</TitleText>
       </Header>
       <BodyBox>
         <Field.Root width="90%">
