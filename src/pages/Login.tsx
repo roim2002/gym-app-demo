@@ -30,6 +30,7 @@ export const Login = () => {
       password,
     });
     if (loginError) {
+      console.log(loginError);
       setErrorMessage("ログインに失敗しました");
     } else {
       navigate("/");

@@ -36,6 +36,7 @@ export const imageUpload = async (props: {
     .upload(filePath, image);
 
   if (uploadError) {
+    console.log(uploadError);
     setMessage(
       "画像のアップロードに失敗しました。(The image could not be saved to storage.)",
     );
@@ -53,6 +54,7 @@ export const imageUpload = async (props: {
   );
 
   if (dbError) {
+    console.log(dbError);
     setMessage(
       "画像のアップロードに失敗しました。(The image could not be registered in the table.)",
     );
