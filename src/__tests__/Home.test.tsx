@@ -97,7 +97,7 @@ describe("Home", () => {
 
     // 一般ユーザー用のボタンが表示されるまで待つ
     expect(
-      await screen.findByRole("button", { name: "特典一覧" }),
+      await screen.findByRole("button", { name: "特典閲覧" }),
     ).toBeInTheDocument();
 
     // 管理者専用ボタンが表示されないことを確認
